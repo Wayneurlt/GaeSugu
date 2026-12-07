@@ -3,7 +3,14 @@ import { PHOTOS_FILE, docFile, getDoc } from "@/lib/admin/docs";
 import { failure, guard } from "@/lib/admin/guard";
 import { readJson, storageInfo, toJsonFile, writeFiles } from "@/lib/admin/storage";
 import { validateDoc } from "@/lib/admin/validate";
+import { fitContent, isContentId } from "@/lib/content";
 import { listVersions, readVersion } from "@/lib/db";
+
+/** An old version, fitted to the current layout of its file so it can be loaded and saved again. */
+async function readFitted(id: string, version: string) {
+  const data = await readVersion(id, version);
+  return data !== undefined && isContentId(id) ? fitContent(id, data) : data;
+}
 
 /** The content files that keep a history: every editor section, plus the photo library. */
 function fileFor(doc: string | null) {
@@ -28,7 +35,7 @@ export async function GET(request: NextRequest) {
   try {
     const id = request.nextUrl.searchParams.get("id");
     if (!id) return NextResponse.json({ versions: await listVersions(target.id) });
-    const data = await readVersion(target.id, id);
+    const data = await readFitted(target.id, id);
     if (data === undefined) return NextResponse.json({ error: "That version no longer exists." }, { status: 404 });
     return NextResponse.json({ data });
   } catch (error) {
@@ -45,7 +52,7 @@ export async function POST(request: NextRequest) {
   if (!target || !body?.id) return NextResponse.json({ error: "Nothing to restore." }, { status: 400 });
   if (storageInfo().mode !== "database") return unavailable();
   try {
-    const data = await readVersion(target.id, body.id);
+    const data = await readFitted(target.id, body.id);
     if (data === undefined) return NextResponse.json({ error: "That version no longer exists." }, { status: 404 });
     const errors = validateDoc(data, await readJson(target.file));
     if (errors.length) {

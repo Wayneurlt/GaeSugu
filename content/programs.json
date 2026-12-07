@@ -1,0 +1,28 @@
+{
+  "page": {
+    "title": "Programs",
+    "intro": "Ways for children, young people and schools to explore Africa with us: its places, people, languages and wildlife."
+  },
+  "programs": [
+    {
+      "slug": "young-african-explorers",
+      "title": "Young African Explorers",
+      "summary": "An African exploration and experiences platform for curious children and young people.",
+      "status": "Coming soon",
+      "button": "Register interest",
+      "overview": "[Overview of Young African Explorers: what it is, who it is for, and what children and young people will do. Text to come.]",
+      "formTitle": "Register your interest",
+      "formText": "Leave your details and we will be in touch as soon as Young African Explorers opens."
+    }
+  ],
+  "form": {
+    "nameLabel": "Name of parent, guardian or school contact",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "countyLabel": "County",
+    "consentText": "I agree that Gae may store these details to contact me about this program, as described in the",
+    "consentLinkText": "privacy notice",
+    "button": "Register interest",
+    "thanks": "Thank you. We have your details and will be in touch when the program opens."
+  }
+}

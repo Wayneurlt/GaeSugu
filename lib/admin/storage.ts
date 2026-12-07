@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { CONTENT_TAG, contentDefaults, isContentId } from "@/lib/content";
+import { CONTENT_TAG, contentDefaults, fitContent, isContentId } from "@/lib/content";
 import { type DbChange, hasDatabase, readContentRow, readMedia, writeDb } from "@/lib/db";
 
 /**
@@ -150,7 +150,10 @@ const mediaName = (file: string) => file.match(/^public\/media\/([a-z0-9-]+\.jpg
 
 async function readDatabase(file: string): Promise<Buffer> {
   const id = contentId(file);
-  if (id && isContentId(id)) return Buffer.from(JSON.stringify((await readContentRow(id)) ?? contentDefaults[id]), "utf8");
+  if (id && isContentId(id)) {
+    const saved = await readContentRow(id);
+    return Buffer.from(JSON.stringify(saved === undefined ? contentDefaults[id] : fitContent(id, saved)), "utf8");
+  }
   const name = mediaName(file);
   if (name) {
     const media = await readMedia(name);
