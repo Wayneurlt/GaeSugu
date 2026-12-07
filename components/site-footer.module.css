@@ -1,0 +1,209 @@
+/* Site footer: black, with a gold seam. */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 55% at 50% 100%, rgb(224 168 58 / 0.16), transparent 70%),
+    var(--olive);
+  color: var(--bone);
+}
+.band {
+  display: block;
+  width: 100%;
+  height: 26px;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* ---------- The monthly letter ---------- */
+.letter {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: end;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  padding-block: clamp(3.5rem, 2rem + 5vw, 6rem) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--bone) 14%, transparent);
+}
+.kicker,
+.colHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.title {
+  margin: 1rem 0 0;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.title em {
+  color: var(--gold);
+}
+.letterForm p {
+  margin: 0 0 1.1rem;
+  max-width: 38ch;
+  color: color-mix(in srgb, var(--bone) 72%, transparent);
+}
+.signup {
+  display: flex;
+  border-bottom: 2px solid var(--bone);
+}
+.signup input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 0;
+  background: none;
+  border: 0;
+  color: var(--bone);
+  font: inherit;
+  font-size: 1.1rem;
+}
+.signup input::placeholder {
+  color: color-mix(in srgb, var(--bone) 50%, transparent);
+}
+.signup input:focus {
+  outline: none;
+}
+.signup:focus-within {
+  border-color: var(--gold);
+}
+.signup button {
+  flex: none;
+  padding: 0 0 0 1rem;
+  background: none;
+  border: 0;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.signup button::after {
+  content: " →";
+}
+.signup button:hover {
+  color: var(--bone);
+}
+
+/* ---------- Links ---------- */
+.mid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+.about {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.about svg {
+  flex: none;
+}
+.about p {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-display), serif;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--bone) 85%, transparent);
+}
+.about em {
+  color: var(--gold);
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.cols ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.cols a {
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  transition: color 0.2s ease;
+}
+.cols a span {
+  font-size: 0.8em;
+  color: var(--gold);
+}
+.cols a:hover {
+  color: var(--gold);
+}
+
+/* ---------- Bottom bar ---------- */
+.bottom {
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  position: relative;
+  background: var(--ink);
+}
+.bottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  padding-block: 1.1rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--bone) 65%, transparent);
+}
+.coords {
+  color: var(--gold);
+}
+.toTop {
+  color: var(--bone);
+}
+.toTop:hover {
+  color: var(--gold);
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 860px) {
+  .letter,
+  .mid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+@media (max-width: 520px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 2rem;
+  }
+  .cols > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .cols > div:last-child ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+  .about {
+    flex-direction: column;
+  }
+  .bottomRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
