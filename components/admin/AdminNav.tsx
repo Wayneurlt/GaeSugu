@@ -221,7 +221,7 @@ export default function AdminNav({ email }: { email: string }) {
               GS
             </span>
             <span className="a-user-text">
-              <strong>Gae Sugu admin</strong>
+              <strong>Gae Admin</strong>
               <span>{email}</span>
             </span>
             <Icon name="chevronUpDown" size={16} />
