@@ -1,4 +1,10 @@
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { neon } from "@neondatabase/serverless";
+
+// Node gives each of the database's addresses only 250 ms to connect before
+// trying the next one. On slower networks every attempt is cut off and the
+// connection fails, so allow 2 seconds per address.
+setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 /**
  * The Neon Postgres database (DATABASE_URL). When it is set, every admin edit
