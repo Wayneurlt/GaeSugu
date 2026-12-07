@@ -1,19 +1,13 @@
-/* Site footer: black, with a gold seam. */
+/* Site footer: deep bush green. */
 
 .footer {
   position: relative;
   overflow: hidden;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
   background:
-    radial-gradient(90% 55% at 50% 100%, rgb(224 168 58 / 0.16), transparent 70%),
+    radial-gradient(90% 55% at 50% 100%, rgb(234 88 12 / 0.08), transparent 70%),
     var(--olive);
   color: var(--bone);
-}
-.band {
-  display: block;
-  width: 100%;
-  height: 26px;
-  color: var(--gold);
-  opacity: 0.85;
 }
 
 /* ---------- The monthly letter ---------- */
@@ -33,7 +27,7 @@
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.78rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -85,7 +79,7 @@
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.85rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -152,7 +146,7 @@
 .bottom {
   border-top: 1px solid rgb(255 255 255 / 0.12);
   position: relative;
-  background: var(--ink);
+  background: rgb(0 0 0 / 0.22);
 }
 .bottomRow {
   display: flex;
@@ -164,7 +158,7 @@
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.74rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--bone) 65%, transparent);
 }

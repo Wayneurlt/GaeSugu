@@ -1,18 +1,17 @@
-import { Barlow_Condensed, Instrument_Serif } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 
-/** Headlines: a sharp, high-contrast editorial serif. */
-export const display = Instrument_Serif({
+/** Headlines: Cormorant Garamond, a tall, light Garamond with a true italic. */
+export const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--ff-landing-display",
   display: "swap",
 });
 
-/** Kickers, captions and map labels: a condensed sans, the voice of field notes and atlases. */
-export const condensed = Barlow_Condensed({
+/** Reading text, labels, buttons and the menu: Inter, a plain, clean sans. */
+export const condensed = Inter({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--ff-landing-cond",
   display: "swap",
 });

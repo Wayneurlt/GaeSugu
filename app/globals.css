@@ -10,9 +10,13 @@
   --ink: #0b0b0b;
   --bone: #ffffff;
   --sand: #f2f2f0;
-  --gold: #e0a83a;
+  --gold: #ea580c;
+  /* The logo keeps its original orange. */
+  --logo: #ea580c;
   --laterite: #0b0b0b;
-  --olive: #0b0b0b;
+  /* Deep bush green, to balance the orange. */
+  --olive: #303b33;
+  --green: var(--olive);
 
   /* Derived, for text and rules only. */
   --muted: #5f5f5f;
@@ -40,12 +44,12 @@
   --sun: var(--gold);
 
   /* Type families, self-hosted by next/font (see app/layout.tsx and components/landing/fonts.ts).
-     Display: Instrument Serif. Labels: Barlow Condensed. Body: EB Garamond. */
-  --font-display: var(--ff-landing-display), "Instrument Serif", Georgia;
-  --font-body: var(--ff-garamond), "EB Garamond";
+     Headlines: Cormorant Garamond. Reading text and labels: Inter. */
+  --font-display: var(--ff-landing-display), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--ff-landing-cond), "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-hand: var(--font-display);
   --font-logo: var(--font-display);
-  --font-mono: var(--ff-landing-cond), "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: var(--ff-landing-cond), "Inter", "Helvetica Neue", Arial, sans-serif;
 
   /* Fluid type scale: min at 360px wide, max at 1440px */
   --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
@@ -70,7 +74,7 @@
   --gutter: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
   --page: 1320px;
   --measure: 64ch;
-  --header-h: 72px;
+  --header-h: 88px;
 
   /* Photos are plain rectangles. The broken edge is kept for the hero, the logo and page changes. */
   --shard-a: inset(0);
@@ -110,7 +114,7 @@ body {
   margin: 0;
   background: var(--bone);
   color: var(--ink);
-  font-family: var(--font-body), Georgia, serif;
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
   font-size: var(--step-0);
   line-height: 1.65;
   text-rendering: optimizeLegibility;
@@ -373,7 +377,7 @@ textarea {
   gap: 0.75em;
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -407,7 +411,7 @@ textarea {
 .sec-head__num {
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   color: var(--muted);
   align-self: start;
   padding-top: 0.9em;
@@ -442,7 +446,7 @@ textarea {
   min-height: 44px;
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -476,7 +480,7 @@ textarea {
   border-radius: 2px;
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -563,7 +567,7 @@ a:hover .shard img,
   gap: var(--space-s);
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   padding-top: var(--space-2xs);
@@ -823,7 +827,7 @@ html.js-motion .hscroll.is-pinned {
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .menu-btn__icon {
@@ -992,7 +996,7 @@ html.js-motion .hscroll.is-pinned {
 .menu__toggle small {
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 .menu__plus {
@@ -1049,7 +1053,7 @@ html.js-motion .hscroll.is-pinned {
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -1097,7 +1101,7 @@ html.js-motion .hscroll.is-pinned {
   margin-bottom: var(--space-l);
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1175,7 +1179,7 @@ html.js-motion .hscroll.is-pinned {
 .specimen dt {
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--acacia);
   padding-top: 0.2em;
@@ -1240,7 +1244,7 @@ html.js-motion .hscroll.is-pinned {
 .ticket__month {
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   margin-top: 0.4em;
 }
 .ticket__body {
@@ -1318,7 +1322,7 @@ html.js-motion .hscroll.is-pinned {
 }
 .route__stop.is-current .route__dot {
   background: var(--laterite);
-  box-shadow: 0 0 0 6px rgb(224 168 58 / 0.2);
+  box-shadow: 0 0 0 6px rgb(234 88 12 / 0.2);
 }
 @media (max-width: 860px) {
   .route {
@@ -1482,7 +1486,7 @@ html.js-motion .hscroll.is-pinned {
   gap: var(--space-3xs);
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1684,10 +1688,6 @@ a:hover .play span {
    These rules refine the components above; they come last on purpose.
    ========================================================================= */
 
-/* Instrument Serif has one weight: never let the browser fake a bold. */
-html {
-  font-synthesis-weight: none;
-}
 body {
   background: var(--bone);
 }
@@ -1742,7 +1742,7 @@ h3 {
 .field-data {
   font-weight: 600;
   font-size: 0.8rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.11em;
 }
 :is(.ground-night, .ground-forest, .ground-lake, .ground-laterite) :is(.t-display-xl, .t-display, .t-h2) em {
   color: var(--gold);
@@ -1753,7 +1753,7 @@ h3 {
   gap: 0.75em;
   font-weight: 600;
   font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   line-height: 1.3;
   flex-wrap: wrap;
 }
@@ -1778,7 +1778,7 @@ h3 {
 .sec-head__num {
   font-weight: 700;
   font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   color: var(--laterite);
 }
 :is(.ground-night, .ground-forest, .ground-lake, .ground-laterite) .sec-head__num {
@@ -1807,7 +1807,7 @@ h3 {
   gap: 0.6em;
   font-weight: 700;
   font-size: 0.86rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.11em;
   border-bottom: 1.5px solid currentColor;
   min-height: 40px;
   align-self: flex-start;
@@ -1830,7 +1830,7 @@ h3 {
   border-radius: 0;
   font-weight: 700;
   font-size: 0.9rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.11em;
   border-width: 1.5px;
 }
 .btn:hover {
@@ -1859,23 +1859,11 @@ h3 {
   --line: var(--line-light);
   padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
   background:
-    radial-gradient(ellipse 70% 90% at 85% 110%, rgb(224 168 58 / 0.35), transparent 60%),
+    radial-gradient(ellipse 70% 90% at 85% 110%, rgb(234 88 12 / 0.35), transparent 60%),
     var(--ink);
-}
-.page-hero::after,
-.seam::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 26px;
-  opacity: 0.55;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%23e0a83a'%3E%3Cpath d='M0 2.5H36M0 23.5H36'/%3E%3Cpath d='M9 7l5.5 6L9 19l-5.5-6z' stroke-width='1.2'/%3E%3C/g%3E%3Cg fill='%23e0a83a'%3E%3Ccircle cx='9' cy='13' r='1.3'/%3E%3Ccircle cx='27' cy='8.5' r='1.4'/%3E%3Ccircle cx='27' cy='17.5' r='1.4'/%3E%3Ccircle cx='22.5' cy='13' r='1.4'/%3E%3Ccircle cx='31.5' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E") repeat-x;
 }
 .seam {
   position: relative;
-  padding-bottom: calc(var(--space-2xl) + 26px);
 }
 .page-hero .acc b {
   color: var(--gold);
@@ -1899,7 +1887,7 @@ h3 {
 .crumbs {
   font-weight: 600;
   font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.11em;
 }
 :is(.page-hero, .ground-night, .ground-forest, .ground-lake, .ground-laterite) .crumbs a:hover,
 :is(.page-hero, .ground-night, .ground-forest, .ground-lake, .ground-laterite) .crumbs [aria-current] {
@@ -1919,7 +1907,7 @@ h3 {
 .card__meta {
   font-weight: 600;
   font-size: 0.76rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.11em;
   border-top: 0;
   padding-top: var(--space-2xs);
 }
@@ -1934,7 +1922,7 @@ h3 {
 .card__byline {
   font-weight: 600;
   font-size: 0.76rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
 }
 .card .shard img,
 .card__photo img {
@@ -1966,7 +1954,7 @@ a.card:hover .card__photo img {
   border-radius: 0;
   font-weight: 700;
   font-size: 0.8rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
 }
 .filters a[aria-current="page"] {
   background: var(--ink);
@@ -2008,7 +1996,7 @@ a.card:hover .card__photo img {
 .route__stop.is-current .route__dot {
   background: var(--gold);
   border-color: var(--laterite);
-  box-shadow: 0 0 0 6px rgb(224 168 58 / 0.25);
+  box-shadow: 0 0 0 6px rgb(234 88 12 / 0.25);
 }
 .founder__name {
   font-size: clamp(3rem, 2rem + 4vw, 6rem);
@@ -2037,7 +2025,7 @@ a.card:hover .card__photo img {
 .field {
   font-weight: 600;
   font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.11em;
 }
 .field :is(input, select, textarea):focus {
   border-bottom-color: var(--gold);
@@ -2173,7 +2161,7 @@ a.card:hover .card__photo img {
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.8rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -2189,4 +2177,172 @@ a.card:hover .card__photo img {
 }
 .sec-head {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Programs ---------- */
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.35rem 0.7rem 0.3rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.programs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.program {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  background: var(--bone);
+  border: 1.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--gold);
+  transition: transform 0.4s var(--ease-settle), box-shadow 0.4s var(--ease-settle);
+}
+.program:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 var(--gold);
+}
+.program__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.program__num {
+  font-family: var(--font-display), serif;
+  font-size: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  line-height: 0.8;
+  color: var(--gold);
+  -webkit-text-stroke: 1px var(--ink);
+}
+.program__title {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem);
+  line-height: 1.02;
+  margin-top: 0.75rem;
+}
+.program__text {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 44ch;
+  flex: 1;
+}
+.program__btn {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+.program__btn::after {
+  content: " →";
+  margin-left: 0.4em;
+}
+@media (max-width: 760px) {
+  .programs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .program {
+    box-shadow: 6px 6px 0 var(--gold);
+  }
+}
+
+.program-detail {
+  align-items: start;
+}
+.program-overview {
+  margin: 0;
+}
+.interest {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  border: 1.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--gold);
+  background: var(--bone);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+.interest__title {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem);
+  line-height: 1.05;
+}
+.interest__form {
+  gap: 1.1rem;
+}
+.interest__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.consent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.consent input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2rem;
+  accent-color: var(--ink);
+}
+.consent a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.field__error {
+  display: block;
+  margin-top: 0.35rem;
+  color: #b42318;
+  font-size: 0.92rem;
+  font-family: var(--font-body), serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.interest__done {
+  padding: 1.2rem 1.4rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+/* A program overview reads as plain text, without the article drop cap. */
+.program-overview > p:first-child::first-letter {
+  all: unset;
+}
+
+/* ---------- Room for the fixed, transparent header ----------
+   The header floats over the top of each page, so the first block on the page
+   starts with a transparent border as tall as the header: its own background
+   shows through behind the header, and its content starts below it. */
+#main > :first-child:not([data-landing]) {
+  border-top: var(--header-h) solid transparent;
+  background-origin: border-box;
+}
+@media (max-width: 700px) {
+  :root {
+    --header-h: 72px;
+  }
 }

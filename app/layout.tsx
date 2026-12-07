@@ -1,19 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond } from "next/font/google";
 import { landingFonts } from "@/components/landing/fonts";
 import "./globals.css";
 
 // Self-hosted at build time: no request to Google from the visitor, no layout jump when fonts arrive.
-// Body text: EB Garamond. Headlines (Instrument Serif) and labels (Barlow Condensed) come from landing/fonts.
-const garamond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--ff-garamond",
-  display: "swap",
-});
-
-const fontVars = `${garamond.variable} ${landingFonts}`;
+// Cormorant Garamond (headlines) and Inter (reading text, labels and buttons) come from landing/fonts.
+const fontVars = landingFonts;
 
 /**
  * Runs before first paint. Opts the page into scroll animation (which starts

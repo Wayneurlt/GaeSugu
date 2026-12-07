@@ -20,7 +20,7 @@
   overflow: hidden;
   /* A faint warm glow rising from the horizon. */
   background:
-    radial-gradient(ellipse 60% 55% at 50% 100%, rgb(224 168 58 / 0.45), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 50% 100%, rgb(234 88 12 / 0.45), transparent 70%),
     #0b0b0b;
 }
 .bottom {
@@ -36,7 +36,7 @@
   aspect-ratio: 1;
   margin-left: calc(min(34vw, 300px) / -2);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #f4c967, #e0a83a 55%, #b8821a);
+  background: radial-gradient(circle at 50% 35%, #fb923c, #ea580c 55%, #c2410c);
   /* Its start position is set by the GSAP timeline, before the first paint. */
 }
 .rays {
@@ -47,7 +47,7 @@
   aspect-ratio: 2 / 1;
   margin-left: calc(min(90vw, 820px) / -2);
   border-radius: 999px 999px 0 0;
-  background: radial-gradient(ellipse 50% 100% at 50% 100%, rgb(224 168 58 / 0.35), transparent 70%);
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, rgb(234 88 12 / 0.35), transparent 70%);
   transform-origin: 50% 100%;
   opacity: 0;
 }
@@ -59,7 +59,7 @@
   top: 50%;
   height: 2px;
   margin-top: -1px;
-  background: linear-gradient(90deg, transparent, #e0a83a 15%, #f4c967 50%, #e0a83a 85%, transparent);
+  background: linear-gradient(90deg, transparent, #ea580c 15%, #fb923c 50%, #ea580c 85%, transparent);
   transform: scaleX(0);
   transform-origin: 50% 50%;
 }
