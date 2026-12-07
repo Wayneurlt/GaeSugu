@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NewsletterBlock, PageHero, SecHead, TopicChips } from "@/components/blocks";
+import { PageHero, SecHead } from "@/components/blocks";
 import { GalleryGrid, PhotoOfTheWeek } from "@/components/photo";
 import { getSite } from "@/lib/site";
 
@@ -18,13 +18,7 @@ export default async function PhotographyPage() {
         title={category.label}
         hand={category.tagline}
         intro={category.intro}
-        crumbs={[{ label: category.label }]}
       />
-      <section className="sec--tight ground-paper">
-        <div className="wrap">
-          <TopicChips base="/photography" topics={category.topics} />
-        </div>
-      </section>
       <PhotoOfTheWeek />
       <section className="sec ground-paper">
         <div className="wrap">
@@ -32,7 +26,6 @@ export default async function PhotographyPage() {
           <GalleryGrid items={galleries} />
         </div>
       </section>
-      <NewsletterBlock />
     </>
   );
 }

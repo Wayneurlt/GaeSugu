@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Crumbs, Founders, Journey, SecHead, SupportBlock, TagGrid, WhyNature } from "@/components/blocks";
+import { Founders, Journey, SecHead, SupportBlock, TagGrid, WhyNature } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,10 +13,6 @@ export default async function AboutPage() {
     <>
       <section className="sec ground-night">
         <div className="wrap wrap--mid stack stack--xl">
-          <Crumbs items={[{ label: "About" }]} />
-          <span className="acc" data-reveal="fade">
-            <b>Gae · Nº 01</b> About
-          </span>
           <h1 className="t-display-xl" data-split>
             {pages.about.title}
           </h1>

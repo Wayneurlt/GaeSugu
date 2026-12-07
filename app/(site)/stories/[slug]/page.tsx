@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Photo from "@/components/photo";
 import { notFound } from "next/navigation";
-import { ArticleGrid, Crumbs, Prose, SecHead, SupportBlock } from "@/components/blocks";
+import { ArticleGrid, Prose, SecHead, SupportBlock } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,19 +27,11 @@ export default async function ArticlePage({ params }: Props) {
   const related = articlesFor(article.category)
     .filter((a) => a.slug !== article.slug)
     .slice(0, 3);
-  const crumbs = [
-    { label: category?.label ?? "Articles", href: `/${article.category}` },
-    ...(topic ? [{ label: topic.label, href: `/${article.category}/${topic.slug}` }] : []),
-  ];
 
   return (
     <>
       <article>
         <header className="wrap wrap--mid article-head">
-          <Crumbs items={crumbs} />
-          <span className="acc" data-reveal="fade">
-            <b>{topic?.label ?? category?.label}</b> {article.county}
-          </span>
           <h1 className="article-title" data-split>
             {article.title}
           </h1>
@@ -76,8 +68,8 @@ export default async function ArticlePage({ params }: Props) {
               num="→"
               title={`More from ${category?.label}`}
               action={
-                <Link href={`/${article.category}`} className="link-arrow">
-                  View all
+                <Link href={`/stories?theme=${article.category}`} className="link-arrow">
+                  All {category?.label ?? "stories"}
                 </Link>
               }
             />

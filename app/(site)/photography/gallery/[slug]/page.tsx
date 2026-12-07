@@ -26,7 +26,7 @@ export default async function GalleryPage({ params }: Props) {
   const { slug } = await params;
   const gallery = galleries.find((g) => g.slug === slug);
   if (!gallery) notFound();
-  const listHref = gallery.kind === "photo-essay" ? "/photography/photo-essays" : "/photography/galleries";
+  const listHref = "/photography";
 
   return (
     <>
@@ -34,11 +34,6 @@ export default async function GalleryPage({ params }: Props) {
         eyebrow={gallery.kind === "photo-essay" ? "Photo essay" : "Gallery"}
         title={gallery.title}
         intro={`${gallery.county}. [A short introduction: where these photos were taken, and who is in them.]`}
-        crumbs={[
-          { label: "Photography", href: "/photography" },
-          { label: gallery.kind === "photo-essay" ? "Photo Essays" : "Galleries", href: listHref },
-          { label: gallery.title },
-        ]}
       />
       <section className="sec ground-paper">
         <div className="wrap stack stack--xl">

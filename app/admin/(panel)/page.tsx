@@ -90,7 +90,7 @@ export default async function Dashboard() {
                 <span className="d-face" style={{ background: a.bg }}>
                   {a.file ? <img src={thumb(a.file, 96)} alt="" /> : a.title[0]}
                 </span>
-                <a href={`/articles/${a.slug}`} target="_blank" rel="noreferrer" className="d-team-text">
+                <a href={`/stories/${a.slug}`} target="_blank" rel="noreferrer" className="d-team-text">
                   <strong>{a.title}</strong>
                   <span>
                     {a.section} · {a.minutes} min

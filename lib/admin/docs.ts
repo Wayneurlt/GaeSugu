@@ -10,7 +10,7 @@ export const docs = [
     id: "articles",
     title: "Articles",
     description: "Write, edit and add articles: title, summary, full text, section and lead photo.",
-    view: "/articles",
+    view: "/stories",
   },
   {
     id: "photography",
@@ -21,8 +21,8 @@ export const docs = [
   {
     id: "events",
     title: "Events",
-    description: "Exhibitions, nature walks, competitions and clubs.",
-    view: "/events",
+    description: "Exhibitions, nature walks, competitions and clubs. Not shown on the site at the moment.",
+    view: "/contact",
   },
   {
     id: "about",
@@ -39,19 +39,19 @@ export const docs = [
   {
     id: "pages",
     title: "Other pages",
-    description: "Headings and text on About, Archive, Videos, Support, Contribute, Contact and more.",
-    view: "/archive",
+    description: "Headings and text on Stories, About, Support and Contact.",
+    view: "/about",
   },
   {
     id: "categories",
     title: "Sections & topics",
-    description: "The site sections (History & Culture, Travel…) and the topics inside each one.",
-    view: "/history-culture",
+    description: "The story themes (History & Culture, Travel…) used as filters on Stories.",
+    view: "/stories",
   },
   {
     id: "nav",
     title: "Menu",
-    description: "The slide-out menu: its sections, links and the small “Latest” thumbnails.",
+    description: "Not used at the moment: the menu is now a fixed list of the main pages.",
     view: "/",
   },
   {

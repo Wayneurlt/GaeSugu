@@ -34,28 +34,28 @@
         "title": "Traditions & Ceremonies",
         "text": "Rites, gatherings and the meaning behind them.",
         "photo": "coastVillage",
-        "href": "/history-culture/traditions-ceremonies",
+        "href": "/stories?theme=history-culture",
         "bg": "#E8D3B8"
       },
       {
         "title": "Elders, Healers & Rainmakers",
         "text": "Raw stories, in their own words.",
         "photo": "sausageTree",
-        "href": "/history-culture/oral-history",
+        "href": "/stories?theme=history-culture",
         "bg": "#E2C2B2"
       },
       {
         "title": "Folklore, Music & Food",
         "text": "What we sing, tell and eat together.",
         "photo": "muralWall",
-        "href": "/history-culture/folklore-music-food",
+        "href": "/stories?theme=history-culture",
         "bg": "#EBD9B4"
       },
       {
         "title": "Languages, Crafts & Artisans",
         "text": "Words and skills passed down by hand.",
         "photo": "dugoutCanoes",
-        "href": "/history-culture/crafts-artisans",
+        "href": "/stories?theme=history-culture",
         "bg": "#D6DFC4"
       }
     ]
@@ -69,17 +69,17 @@
       {
         "title": "The owl",
         "text": "A bad omen, or a messenger? What the elders say.",
-        "href": "/articles/the-owl-omen-or-messenger"
+        "href": "/stories/the-owl-omen-or-messenger"
       },
       {
         "title": "The rainmaker",
         "text": "How communities read the sky and the seasons.",
-        "href": "/articles/what-rainmakers-read"
+        "href": "/stories/what-rainmakers-read"
       },
       {
         "title": "The hyena",
         "text": "Feared in folklore, yet part of the balance of the land.",
-        "href": "/articles/hares-and-hyenas"
+        "href": "/stories/hares-and-hyenas"
       }
     ]
   },
@@ -102,28 +102,28 @@
       "otherNames": "Chlorocebus pygerythrus · Tumbili (Swahili) · [Other local names]",
       "text": "[Where it lives, why it matters, what threatens it, and what communities believe about it.]",
       "photo": "vervet",
-      "href": "/articles/wildlife-of-kajiado"
+      "href": "/stories/wildlife-of-kajiado"
     },
     "stories": [
       {
         "kicker": "WILDLIFE",
         "title": "[Story title]",
         "photo": "kingfisher",
-        "href": "/animals-nature/wildlife",
+        "href": "/stories?theme=animals-nature",
         "bg": "#C9D6B8"
       },
       {
         "kicker": "ECOSYSTEMS & SACRED SITES",
         "title": "[Story title]",
         "photo": "mossForest",
-        "href": "/animals-nature/sacred-places",
+        "href": "/stories?theme=animals-nature",
         "bg": "#D6DFC4"
       },
       {
         "kicker": "CONSERVATION STORIES",
         "title": "[Story title]",
         "photo": "river",
-        "href": "/sustainability/conservation",
+        "href": "/stories?theme=sustainability",
         "bg": "#BFD8C8"
       }
     ]
@@ -142,7 +142,7 @@
         "title": "[Title of the first field story]",
         "byline": "By [Name] | [X] mins",
         "photo": "forestPath",
-        "href": "/articles/kajiado-first-trip",
+        "href": "/stories/kajiado-first-trip",
         "bg": "#D9D3C7"
       },
       {
@@ -150,7 +150,7 @@
         "title": "[Interview title]",
         "byline": "By [Name] | [X] mins",
         "photo": "boatman",
-        "href": "/history-culture/oral-history",
+        "href": "/stories?theme=history-culture",
         "bg": "#E8D3B8"
       },
       {
@@ -158,7 +158,7 @@
         "title": "[Essay title]",
         "byline": "By [Name] | [X] mins",
         "photo": "lonePalm",
-        "href": "/history-culture/roots-identity",
+        "href": "/stories?theme=history-culture",
         "bg": "#E2C2B2"
       }
     ],
@@ -188,12 +188,12 @@
       {
         "title": "[Documentary title]",
         "photo": "lakeRocks",
-        "href": "/videos"
+        "href": "/stories"
       },
       {
         "title": "[Documentary title]",
         "photo": "palmFence",
-        "href": "/videos"
+        "href": "/stories"
       }
     ],
     "artefactsTitle": "Artefacts"
@@ -218,7 +218,7 @@
         "title": "[Competition theme]",
         "meta": "Online and in schools",
         "buttonText": "JOIN",
-        "href": "/events/competitions-clubs"
+        "href": "/contact?topic=event"
       }
     ],
     "contributeTitle": "Contribute to Gae",

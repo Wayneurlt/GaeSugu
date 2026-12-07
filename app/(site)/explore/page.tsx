@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArticleGrid, Crumbs, Journey, NewsletterBlock, SecHead } from "@/components/blocks";
-import ShardMap from "@/components/home/ShardMap";
+import { ArticleGrid, Journey, SecHead } from "@/components/blocks";
+import RouteLight from "@/components/landing/RouteLight";
+import RouteMap from "@/components/landing/RouteMap";
+import landing from "@/components/landing/landing.module.css";
 import Photo from "@/components/photo";
 import { getSite } from "@/lib/site";
 
@@ -16,14 +18,10 @@ export default async function ExplorePage() {
   const { articlesFor, pages, regions } = await getSite();
   return (
     <>
-      <section className="sec ground-lake">
+      <section className="sec ground-sand">
         <div className="wrap">
-          <Crumbs items={[{ label: "Explore Africa" }]} />
-          <div className="split-2">
+          <RouteLight className={`split-2 ${landing.mapScope}`}>
             <div className="stack stack--l">
-              <span className="acc" data-reveal="fade">
-                <b>Gae · Nº 01</b> Explore Africa
-              </span>
               <h1 className="t-display-xl" data-split>
                 {pages.explore.title}
               </h1>
@@ -34,10 +32,13 @@ export default async function ExplorePage() {
                 {pages.explore.intro}
               </p>
             </div>
-            <div data-reveal="fade">
-              <ShardMap />
-            </div>
-          </div>
+            <figure data-reveal="fade" className="stack stack--s">
+              <RouteMap regions={regions} homeName="Kenya" />
+              <figcaption className="t-mono t-small t-muted">
+                Our first journey begins in Kajiado. Hover a region to see the road ahead. Borders: Natural Earth.
+              </figcaption>
+            </figure>
+          </RouteLight>
         </div>
       </section>
 
@@ -47,7 +48,7 @@ export default async function ExplorePage() {
             num={2}
             title={pages.explore.eastAfricaTitle}
             action={
-              <Link href="/travel/field-notes" className="link-arrow">
+              <Link href="/stories?theme=travel" className="link-arrow">
                 All field notes
               </Link>
             }
@@ -87,7 +88,6 @@ export default async function ExplorePage() {
         </div>
       </section>
 
-      <NewsletterBlock />
     </>
   );
 }

@@ -27,7 +27,7 @@
         "title": "Voices",
         "text": "Recorded interviews with elders, healers, rainmakers and artisans.",
         "photo": "boatman",
-        "href": "/history-culture/oral-history",
+        "href": "/stories?theme=history-culture",
         "bg": "#E2C2B2"
       },
       {
@@ -41,28 +41,28 @@
         "title": "Journals",
         "text": "Our field journals, county by county.",
         "photo": "longonot",
-        "href": "/travel/field-notes",
+        "href": "/stories?theme=travel",
         "bg": "#EBD9B4"
       },
       {
         "title": "Artefacts",
         "text": "Proper records of objects: what they are, who made them and how they are used.",
         "photo": "dugoutCanoes",
-        "href": "/artefacts",
+        "href": "/stories",
         "bg": "#E8D3B8"
       },
       {
         "title": "Indigenous knowledge",
         "text": "Plants, seasons, sky and land, as taught by those who know.",
         "photo": "sausageTree",
-        "href": "/animals-nature/plants-healing",
+        "href": "/stories?theme=animals-nature",
         "bg": "#B7C7A8"
       },
       {
         "title": "Beliefs & omens",
         "text": "What our communities believe about animals and places, and why.",
         "photo": "mossForest",
-        "href": "/animals-nature/sacred-nature",
+        "href": "/stories?theme=animals-nature",
         "bg": "#C9D6B8"
       }
     ],

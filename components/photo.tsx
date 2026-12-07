@@ -19,7 +19,6 @@ export function GalleryGrid({ items }: { items: Gallery[] }) {
           <Photo id={g.photos[0]} decorative className="card__photo card__photo--wide" sizes="(max-width: 700px) 100vw, 600px" style={{ background: "var(--sand)" }} />
           <span className="card__meta">
             <b>{g.kind === "photo-essay" ? "Photo essay" : "Gallery"}</b>
-            <span>Nº {String(n + 1).padStart(2, "0")}</span>
           </span>
           <span className="card__title">{g.title}</span>
           <span className="card__byline">
@@ -40,9 +39,6 @@ export async function PhotoOfTheWeek() {
       </div>
       <div className="wrap plate__body">
         <div className="stack">
-          <span className="acc" style={{ color: "rgb(247 241 230 / 0.8)" }}>
-            <b style={{ color: "var(--sunlit)" }}>Photo of the week</b> {photoOfTheWeek.county}
-          </span>
           <h2 className="t-display-xl" data-split>
             {photoOfTheWeek.title}
           </h2>
