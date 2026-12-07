@@ -1,0 +1,65 @@
+/* Page transition: night splits open at a gold horizon. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.top,
+.bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #0b0b0b;
+  will-change: transform;
+}
+.top {
+  top: 0;
+  overflow: hidden;
+  /* A faint warm glow rising from the horizon. */
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 100%, rgb(224 168 58 / 0.45), transparent 70%),
+    #0b0b0b;
+}
+.bottom {
+  bottom: 0;
+}
+
+/* The sun: a gold disc that lifts only its rim above the horizon. */
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(34vw, 300px);
+  aspect-ratio: 1;
+  margin-left: calc(min(34vw, 300px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #f4c967, #e0a83a 55%, #b8821a);
+  /* Its start position is set by the GSAP timeline, before the first paint. */
+}
+.rays {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(90vw, 820px);
+  aspect-ratio: 2 / 1;
+  margin-left: calc(min(90vw, 820px) / -2);
+  border-radius: 999px 999px 0 0;
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, rgb(224 168 58 / 0.35), transparent 70%);
+  transform-origin: 50% 100%;
+  opacity: 0;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, #e0a83a 15%, #f4c967 50%, #e0a83a 85%, transparent);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+}
