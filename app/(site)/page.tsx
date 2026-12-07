@@ -1,511 +1,378 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Photo from "@/components/photo";
-import ShardHero from "@/components/home/ShardHero";
-import HScroll from "@/components/motion/HScroll";
-import { SecHead, TagGrid } from "@/components/blocks";
-import { PhotoOfTheWeek } from "@/components/photo";
+import RouteLight from "@/components/landing/RouteLight";
+import RouteMap from "@/components/landing/RouteMap";
+import { landingFonts } from "@/components/landing/fonts";
+import s from "@/components/landing/landing.module.css";
 import { getSite } from "@/lib/site";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const unique = <T,>(list: (T | undefined)[]) => [...new Set(list.filter((x): x is T => Boolean(x)))];
+
+/** Each mosaic column holds this many photos (shown twice, so the drift can loop). */
+const PER_COLUMN = 3;
+const COLUMNS = 4;
 
 export default async function Home() {
-  const { artefacts, ethics, founders, getCategory, getPhoto, home, links, missionVision, regions } = await getSite();
-  const diaspora = getCategory("diaspora")?.topics ?? [];
+  const site = await getSite();
+  const { home, articles, regions, photoList, photoOfTheWeek, founders, links, getCategory, getPhoto } = site;
+
+  // Hero mosaic: every photo the homepage already uses, the hero photo first, dealt into columns.
+  const pool = unique<string>([
+    home.hero.photo,
+    home.biodiversity.spotlight.photo,
+    home.explore.backgroundPhoto,
+    ...home.culture.cards.map((c) => c.photo),
+    ...home.biodiversity.stories.map((b) => b.photo),
+    ...home.archive.galleryStrip.map((g) => g.photo),
+    ...home.archive.documentaries.map((d) => d.photo),
+    ...photoList.map((p) => p.id),
+  ]).slice(0, PER_COLUMN * COLUMNS);
+  const columns = Array.from({ length: COLUMNS }, (_, c) => pool.filter((_, i) => i % COLUMNS === c));
+
+  const [lead, ...rest] = articles;
+  const shortlist = rest.slice(0, 4);
+  const spotlight = home.biodiversity.spotlight;
+
+  const stats = [
+    { value: photoList.length, label: "Photographs in the archive" },
+    { value: articles.length, label: "Field stories recorded" },
+    { value: regions.length + 1, label: "Regions on the route" },
+    { value: 54, label: "Countries, one continent" },
+  ];
 
   return (
-    <>
-      <ShardHero
-        title={home.intro.title}
-        pronunciation={home.intro.pronunciation}
-        meaning={home.intro.meaning}
-        plate={getPhoto(home.hero.photo)?.alt ?? ""}
-        explore={home.explore}
-        openingPhoto={<Photo id={home.hero.photo} priority decorative sizes="100vw" style={{ position: "absolute", inset: 0 }} />}
-        mapPhoto={<Photo id={home.explore.backgroundPhoto} decorative sizes="100vw" style={{ position: "absolute", inset: 0 }} />}
-      />
-
-      {/* 01 · Karibu: why the pot is broken */}
-      <section id="intro" className="sec ground-night">
-        <div className="wrap stack stack--xl">
-          <div className="split-2" style={{ alignItems: "start" }}>
-            <div className="stack sticky-col">
-              <span className="acc" data-reveal="fade">
-                <b>Nº 01</b> Karibu
-              </span>
-              <span className="t-hand" data-reveal>
-                {home.intro.welcome} {home.intro.welcomeBold}
-              </span>
+    <div className={`${s.landing} ${landingFonts}`}>
+      {/* ============ I. Cover ============ */}
+      <section className={s.hero} aria-labelledby="hero-title">
+        <div className={s.mosaic} aria-hidden="true">
+          {columns.map((col, c) => (
+            <div key={c} className={s.column} style={{ "--drift": `${70 + c * 9}s`, "--delay": `${-c * 13}s` } as CSSProperties}>
+              <div className={`${s.track} ${c % 2 ? s.trackDown : ""}`}>
+                {[...col, ...col].map((id, i) => (
+                  <Photo key={`${id}-${i}`} id={id} decorative priority={i === 0} className={s.tile} sizes="(max-width: 600px) 50vw, (max-width: 900px) 34vw, 25vw" />
+                ))}
+              </div>
             </div>
-            <div className="stack stack--l">
-              {home.intro.paragraphs.map((text, i) => (
-                <p key={i} className={i === 0 ? "t-h2" : "t-lead t-muted"} data-reveal>
+          ))}
+        </div>
+        <div className={s.scrim} aria-hidden="true" />
+
+        <div className={`wrap ${s.heroInner}`}>
+
+          <div className={s.heroMain}>
+            <h1 id="hero-title" className={`${s.heroTitle} ${s.rise}`} style={{ "--d": "0.25s" } as CSSProperties}>
+              {home.intro.title}
+            </h1>
+            <p className={`${s.heroDef} ${s.rise}`} style={{ "--d": "0.45s" } as CSSProperties}>
+              <span>{home.intro.pronunciation}</span>, {home.intro.meaning}
+            </p>
+            <div className={`${s.heroActions} ${s.rise}`} style={{ "--d": "0.6s" } as CSSProperties}>
+              <a href="#dispatch" className={`${s.btn} ${s.btnSun}`}>
+                Begin the journey
+              </a>
+              <Link href="/explore" className={`${s.btn} ${s.btnGhost}`}>
+                Explore Africa
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ II. The idea ============ */}
+      <section id="dispatch" className={`${s.sec} ${s.idea}`}>
+        <div className={`wrap ${s.ideaGrid}`}>
+          <aside className={s.entry} data-reveal>
+            <p className={s.entryWord}>
+              Gae<span aria-hidden="true">.</span>
+            </p>
+            <p className={s.entryPron}>
+              {home.intro.pronunciation} <i>noun</i>
+            </p>
+            <p className={s.entryMeaning}>{home.intro.meaning}.</p>
+          </aside>
+
+          <div className={s.ideaBody}>
+            {home.intro.paragraphs.map((text, i) =>
+              i === 0 ? (
+                <p key={i} className={s.statement} data-reveal>
                   {text}
                 </p>
-              ))}
-              <Link href="/about" className="link-arrow" data-reveal>
-                Why we started
-              </Link>
+              ) : (
+                <p key={i} className={s.body} data-reveal>
+                  {text}
+                </p>
+              ),
+            )}
+            <p className={s.welcome} data-reveal>
+              {home.intro.welcome} <mark>{home.intro.welcomeBold}</mark>
+            </p>
+            <Link href="/about" className={s.arrow} data-reveal>
+              Why we started
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.tally} aria-label="The archive so far">
+        <dl className={`wrap ${s.stats}`}>
+          {stats.map((x) => (
+            <div key={x.label} className={s.stat} data-reveal>
+              <dt>{x.label}</dt>
+              <dd>{pad(x.value)}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
 
-      {/* 02 · The rest of the pot: regions travel sideways */}
-      <HScroll
-        className="sec ground-sand"
-        label="Regions of Africa we will visit"
-        head={
-          <div className="wrap">
-            <SecHead
-              num={2}
-              title={home.regions.title}
-              hand={home.regions.hand}
-              action={
-                <Link href="/explore" className="link-arrow">
-                  Explore Africa
-                </Link>
-              }
-            />
-          </div>
-        }
-      >
-        {regions.map((r, i) => (
-          <Link key={r.slug} href={`/explore#${r.slug}`} className="card">
-            <Photo
-              id={r.photo}
-              decorative
-              className={`card__photo card__photo--wide shard ${["", "shard--b", "shard--c", "shard--d"][i % 4]}`}
-              sizes="380px"
-              style={{ background: "var(--sand)" }}
-            />
-            <span className="card__meta">
-              <b>Coming later</b>
-              <span>Piece {pad(i + 2)}</span>
-            </span>
-            <span className="card__title">{r.name}</span>
-            <span className="card__text">{r.text}</span>
-          </Link>
-        ))}
-      </HScroll>
-
-      {/* 03 · Culture & Heritage */}
-      <section id="culture" className="sec ground-paper">
-        <div className="wrap">
-          <SecHead
-            num={3}
-            title={home.culture.title}
-            hand={home.culture.hand}
-            action={
-              <Link href="/history-culture" className="link-arrow">
-                All of culture
-              </Link>
-            }
-          />
-          <div className="grid grid--s">
-            {home.culture.cards.map((c, i) => (
-              <Link key={i} href={c.href} className="card" data-reveal>
-                <Photo id={c.photo} className="card__photo shard" sizes="(max-width: 700px) 100vw, 320px" style={{ background: "var(--sand)" }} />
-                <span className="card__meta">
-                  <b>Culture</b>
-                  <span>Nº {pad(i + 1)}</span>
-                </span>
-                <span className="card__title">{c.title}</span>
-                <span className="card__text">{c.text}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 04 · Myth, or meaning? */}
-      <section id="myths" className="sec ground-sky">
-        <div className="wrap split-2" style={{ alignItems: "start" }}>
-          <div className="stack sticky-col">
-            <span className="acc" data-reveal="fade">
-              <b>Nº 04</b> {home.myths.kicker}
-            </span>
-            <h2 className="t-display-xl" style={{ color: "var(--maroon)" }} data-split>
-              {home.myths.title}
+      {/* ============ III. The route ============ */}
+      <section id="route" className={`${s.sec} ${s.route}`}>
+        <RouteLight className={`wrap ${s.routeGrid}`}>
+          <div className={s.routeText}>
+            <h2 className={s.h2} data-reveal>
+              {home.explore.titleFirstLine} <em>{home.explore.titleItalicWord}</em> {home.explore.titleRest}
             </h2>
-            <p className="t-lead" data-reveal>
-              {home.myths.text}
+            <p className={s.body} data-reveal>
+              {home.explore.text}
             </p>
-          </div>
-          <div className="stack stack--l">
-            <p className="t-hand" style={{ fontSize: "var(--step-3)", color: "var(--maroon)" }} data-reveal>
-              {home.myths.quote}
-            </p>
-            <ol className="index-list">
-              {home.myths.cards.map((m, i) => (
-                <li key={i} data-reveal>
-                  <Link href={m.href}>
-                    <span className="index-list__num">{pad(i + 1)}</span>
-                    <span className="stack stack--xs">
-                      <span className="t-h3">{m.title}</span>
-                      <span className="t-muted">{m.text}</span>
-                    </span>
-                    <span className="index-list__arrow" aria-hidden="true">
-                      →
+
+            <ol className={s.legs}>
+              <li data-region="home" data-reveal>
+                <Link href="/explore" data-pick="home" className={s.leg}>
+                  <span className={s.legNum}>01</span>
+                  <span className={s.legBody}>
+                    <span className={`${s.legStatus} ${s.legLive}`}>Underway</span>
+                    <span className={s.legName}>Kenya</span>
+                    <span className={s.legText}>{home.explore.hand}</span>
+                  </span>
+                </Link>
+              </li>
+              {regions.map((r, i) => (
+                <li key={r.slug} data-region={r.slug} data-reveal>
+                  <Link href={`/explore#${r.slug}`} data-pick={r.slug} className={s.leg}>
+                    <span className={s.legNum}>{pad(i + 2)}</span>
+                    <span className={s.legBody}>
+                      <span className={s.legStatus}>Planned</span>
+                      <span className={s.legName}>{r.name}</span>
+                      <span className={s.legText}>{r.text}</span>
                     </span>
                   </Link>
                 </li>
               ))}
             </ol>
           </div>
-        </div>
+
+          <figure className={s.mapFigure} data-reveal="fade">
+            <RouteMap regions={regions} homeName="Kenya" />
+            <figcaption className={s.caption}>
+              Our first journey begins in Kajiado and travels west. Arcs mark the journeys still to come. Borders: Natural Earth.
+            </figcaption>
+          </figure>
+        </RouteLight>
       </section>
 
-      {/* 05 · Who are we? */}
-      <section id="identity" className="sec ground-paper">
-        <div className="wrap split-2">
-          <div className="shard shard--c" style={{ aspectRatio: "4 / 5", position: "relative" }}>
-            <div data-parallax="0.18" style={{ position: "absolute", inset: "-10% 0" }}>
-              <Photo id={home.identity.photo} sizes="(max-width: 900px) 100vw, 560px" style={{ position: "absolute", inset: 0, background: "var(--sand)" }} />
-            </div>
-          </div>
-          <div className="stack stack--l">
-            <span className="acc" data-reveal="fade">
-              <b>Nº 05</b> {home.identity.kicker}
-            </span>
-            <h2 className="t-display t-italic" data-split>
-              {home.identity.title}
-            </h2>
-            <p className="t-lead t-muted" data-reveal>
-              {home.identity.text}
-            </p>
-            <span className="t-hand" style={{ fontSize: "var(--step-3)" }} data-reveal>
-              — {home.identity.signature}
-            </span>
-            <Link href={home.identity.linkHref} className="link-arrow" data-reveal>
-              {home.identity.linkText}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 06 · Biodiversity & Conservation */}
-      <section id="biodiversity" className="sec ground-forest">
-        <div className="wrap stack stack--xl">
-          <SecHead
-            num={6}
-            title={home.biodiversity.title}
-            hand={home.biodiversity.hand}
-            action={
-              <Link href="/animals-nature" className="link-arrow">
-                Animals &amp; nature
-              </Link>
-            }
-          />
-          <p className="t-h3 t-measure" style={{ fontWeight: 400 }} data-reveal>
-            {home.biodiversity.text}
-          </p>
-          <Link href={home.biodiversity.spotlight.href} className="specimen" data-reveal>
-            <Photo id={home.biodiversity.spotlight.photo} className="specimen__photo" sizes="(max-width: 860px) 100vw, 680px" style={{ background: "var(--sand)" }} />
-            <div className="specimen__body">
-              <div className="row row--between">
-                <span className="t-mono" style={{ color: "var(--acacia)" }}>
-                  {home.biodiversity.spotlight.kicker}
-                </span>
-                <span className="t-mono t-small">Sheet Nº 001</span>
-              </div>
-              <span className="t-display">{home.biodiversity.spotlight.name}</span>
-              <dl>
-                <dt>Names</dt>
-                <dd>{home.biodiversity.spotlight.otherNames}</dd>
-                <dt>Field notes</dt>
-                <dd style={{ fontStyle: "normal" }}>{home.biodiversity.spotlight.text}</dd>
-              </dl>
-              <div className="row row--between" style={{ marginTop: "auto" }}>
-                <span className="specimen__scale" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                <span className="link-arrow">Read the sheet</span>
-              </div>
-            </div>
-          </Link>
-          <div className="grid">
-            {home.biodiversity.stories.map((b, i) => (
-              <Link key={i} href={b.href} className="card" data-reveal>
-                <Photo id={b.photo} className="card__photo card__photo--wide shard" sizes="(max-width: 900px) 100vw, 420px" style={{ background: "var(--sand)" }} />
-                <span className="card__meta">
-                  <b>{b.kicker}</b>
-                </span>
-                <span className="card__title">{b.title}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 07 · Black & African Diaspora */}
-      <section id="diaspora" className="sec ground-cream">
+      {/* ============ IV. Stories ============ */}
+      <section id="stories" className={`${s.sec} ${s.dark}`}>
         <div className="wrap">
-          <SecHead
-            num={7}
-            title={home.diaspora.title}
-            action={
-              <Link href="/diaspora" className="link-arrow">
-                Find your way home
-              </Link>
-            }
-          />
-          <p className="t-lead t-muted t-measure" style={{ marginBottom: "var(--space-xl)" }} data-reveal>
-            {home.diaspora.text}
-          </p>
-          <TagGrid items={diaspora.map((t) => ({ title: t.label, text: t.intro, href: `/diaspora/${t.slug}` }))} />
-        </div>
-      </section>
-
-      {/* 08 · The Archive */}
-      <section id="archive" className="sec ground-paper">
-        <div className="wrap stack stack--xl">
-          <SecHead num={8} title={home.archive.title} hand={home.archive.hand} />
-
-          <div id="articles" className="stack stack--l">
-            <div className="row row--between">
-              <h3 className="t-h3">{home.archive.articlesTitle}</h3>
-              <Link href="/articles" className="link-arrow">
-                See all
-              </Link>
+          <header className={s.secHead}>
+            <div>
+              <h2 className={s.h2} data-reveal>
+                Stories from the road
+              </h2>
             </div>
-            <div className="grid">
-              {home.archive.articles.map((a, i) => (
-                <Link key={i} href={a.href} className="card" data-reveal>
-                  <Photo id={a.photo} className="card__photo shard" sizes="(max-width: 900px) 100vw, 420px" style={{ background: "var(--sand)" }} />
-                  <span className="card__meta">
-                    <b>{a.kicker}</b>
-                    <span>Nº {pad(i + 1)}</span>
+            <Link href="/stories" className={s.arrow}>
+              Every story
+            </Link>
+          </header>
+
+          {lead && (
+            <Link href={`/stories/${lead.slug}`} className={s.lead} data-reveal>
+              <Photo id={lead.photo} className={s.leadPhoto} sizes="(max-width: 1320px) 100vw, 1270px" style={{ position: "absolute", inset: 0 }} />
+              <span className={s.leadShade} aria-hidden="true" />
+              <span className={s.leadBody}>
+                <span className={s.tagSun}>{getCategory(lead.category)?.label ?? lead.category}</span>
+                <span className={s.leadTitle}>{lead.title}</span>
+                <span className={s.leadExcerpt}>{lead.excerpt}</span>
+                <span className={s.byline}>
+                  By {lead.author} · {lead.minutes} min read
+                </span>
+              </span>
+            </Link>
+          )}
+
+          <ol className={s.cards}>
+            {shortlist.map((a, i) => (
+              <li key={a.slug} data-reveal>
+                <Link href={`/stories/${a.slug}`} className={s.card}>
+                  <span className={s.cardFrame}>
+                    <Photo id={a.photo} decorative className={s.cardPhoto} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
                   </span>
-                  <span className="card__title">{a.title}</span>
-                  <span className="card__byline">{a.byline}</span>
+                  <span className={s.cardKicker}>{getCategory(a.category)?.label ?? a.category}</span>
+                  <span className={s.cardTitle}>{a.title}</span>
+                  <span className={s.byline}>
+                    {a.author} · {a.minutes} min
+                  </span>
                 </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+              </li>
+            ))}
+          </ol>
 
-      <div id="gallery">
-        <PhotoOfTheWeek />
-      </div>
+          <figure className={s.quote} data-reveal>
+            <blockquote>
+              <p>{home.myths.quote}</p>
+            </blockquote>
+            <figcaption>{home.myths.title}</figcaption>
+          </figure>
 
-      <section className="sec ground-paper">
-        <div className="wrap stack stack--2xl" style={{ "--stack": "var(--space-2xl)" } as CSSProperties}>
-          <div className="stack stack--l">
-            <div className="row row--between">
-              <h3 className="t-h3">{home.archive.photographyTitle}</h3>
-              <Link href="/photography" className="link-arrow">
-                All photographs
-              </Link>
-            </div>
-            <div className="grid grid--s">
-              {home.archive.galleryStrip.map((g, i) => (
-                <Link key={i} href={g.href} className="card" data-reveal aria-label={getPhoto(g.photo)?.alt ?? "Gallery"}>
-                  <Photo id={g.photo} className="card__photo shard" sizes="(max-width: 900px) 50vw, 300px" style={{ background: "var(--sand)" }} />
-                  <span className="card__byline">Plate {pad(i + 1)}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div id="documentaries" className="stack stack--l">
-            <div className="row row--between">
-              <h3 className="t-h3">{home.archive.documentariesTitle}</h3>
-              <a href={links.youtube} className="link-arrow">
-                {home.archive.documentariesLinkText}
-              </a>
-            </div>
-            <div className="grid grid--l">
-              {home.archive.documentaries.map((d, i) => (
-                <Link key={i} href={d.href} className="card" data-reveal>
-                  <div className="card__photo card__photo--wide shard shard--b" style={{ aspectRatio: "16 / 9" }}>
-                    <Photo id={d.photo} sizes="(max-width: 900px) 100vw, 640px" style={{ position: "absolute", inset: 0, background: "var(--olive)" }} />
-                    <span className="play" aria-hidden="true">
-                      <span>▶</span>
+          <div className={s.themes}>
+            <h3 className={s.themesTitle} data-reveal>
+              {home.culture.title}
+            </h3>
+            <ul>
+              {home.culture.cards.map((c, i) => (
+                <li key={c.href} data-reveal>
+                  <Link href={c.href} className={s.theme}>
+                    <span className={s.themeTitle}>{c.title}</span>
+                    <span className={s.themeText}>{c.text}</span>
+                    <span className={s.themeThumb} aria-hidden="true">
+                      <Photo id={c.photo} decorative sizes="160px" style={{ position: "absolute", inset: 0 }} />
                     </span>
-                  </div>
-                  <span className="card__title">{d.title}</span>
-                </Link>
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div id="artefacts" className="stack stack--l">
-            <div className="row row--between">
-              <h3 className="t-h3">{home.archive.artefactsTitle}</h3>
-              <Link href="/artefacts" className="link-arrow">
-                The collection
-              </Link>
-            </div>
-            <div className="grid grid--s">
-              {artefacts.map((a, i) => (
-                <Link key={a.slug} href={`/artefacts#${a.slug}`} className="card" data-reveal>
-                  <Photo id={a.photo} className="card__photo shard" sizes="(max-width: 900px) 100vw, 320px" style={{ background: "var(--sand)" }} />
-                  <span className="card__meta">
-                    <b>Object Nº {pad(i + 1)}</b>
-                  </span>
-                  <span className="card__title">{a.name}</span>
-                  <span className="card__byline">
-                    {a.community} · {a.county}
-                  </span>
-                </Link>
-              ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* 09 · Get involved */}
-      <section id="involved" className="sec ground-forest" style={{ "--ticket-ground": "var(--forest)" } as CSSProperties}>
-        <div className="wrap wrap--mid stack stack--xl">
-          <SecHead num={9} title={home.involved.title} />
-          <div id="events" className="stack stack--l">
-            <span className="acc" data-reveal="fade">
-              <b>{home.involved.eventsTitle}</b>
-            </span>
-            <div className="tickets">
-              {home.involved.events.map((e, i) => (
-                <div key={i} className="ticket" data-reveal>
-                  <div className="ticket__date">
-                    <span className="ticket__day">{e.day}</span>
-                    <span className="ticket__month">{e.month}</span>
-                  </div>
-                  <div className="ticket__body">
-                    <span className="t-mono" style={{ color: "var(--laterite)" }}>
-                      {e.kicker}
-                    </span>
-                    <span className="card__title">{e.title}</span>
-                    <span className="t-muted">{e.meta}</span>
-                  </div>
-                  <div className="ticket__stub">
-                    <Link href={e.href} className="btn btn--solid">
-                      {e.buttonText}
-                    </Link>
-                  </div>
+      {/* ============ V. Field guide ============ */}
+      <section id="species" className={`${s.sec} ${s.guide}`}>
+        <div className={`wrap ${s.guideGrid}`}>
+          <figure className={s.specimen} data-reveal="clip">
+            <Photo id={spotlight.photo} className={s.specimenPhoto} sizes="(max-width: 900px) 100vw, 50vw" />
+            <span className={s.corners} aria-hidden="true" />
+          </figure>
+
+          <div className={s.guideBody}>
+            <p className={s.guideIntro} data-reveal>
+              {home.biodiversity.text}
+            </p>
+
+            <div className={s.label} data-reveal>
+              <span className={s.labelHead}>{spotlight.kicker}</span>
+              <p className={s.labelName}>{spotlight.name}</p>
+              <dl>
+                <div>
+                  <dt>Also called</dt>
+                  <dd>{spotlight.otherNames}</dd>
                 </div>
+                <div>
+                  <dt>Field notes</dt>
+                  <dd>{spotlight.text}</dd>
+                </div>
+              </dl>
+              <Link href={spotlight.href} className={s.arrow}>
+                Read the field notes
+              </Link>
+            </div>
+
+            <ul className={s.trails}>
+              {home.biodiversity.stories.map((b) => (
+                <li key={b.href} data-reveal>
+                  <Link href={b.href} className={s.trail}>
+                    <Photo id={b.photo} decorative className={s.trailPhoto} sizes="200px" />
+                    <span>{b.kicker}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-          <div id="contribute" className="row row--between" style={{ alignItems: "end", paddingTop: "var(--space-xl)", borderTop: "1px solid var(--line)" }}>
-            <div className="stack stack--s">
-              <h3 className="t-h2" data-split>
-                {home.involved.contributeTitle}
-              </h3>
-              <p className="t-muted" data-reveal>
-                {home.involved.contributeText}
-              </p>
+        </div>
+      </section>
+
+      {/* ============ VI. Photo of the week ============ */}
+      <section id="plate" className={`${s.sec} ${s.dark} ${s.plate}`}>
+        <div className="wrap">
+          <header className={s.secHead}>
+            <div>
+              <h2 className={s.h2} data-reveal>
+                Photo of the week
+              </h2>
             </div>
-            <div data-reveal>
-              <Link href="/contribute" className="btn btn--sun">
+            <Link href="/photography" className={s.arrow}>
+              {home.archive.photographyTitle}
+            </Link>
+          </header>
+
+          <figure className={s.plateFigure} data-reveal="clip">
+            <Photo id={photoOfTheWeek.photo} className={s.platePhoto} sizes="(max-width: 1320px) 100vw, 1270px" />
+            <figcaption className={s.plateCaption}>
+              <span className={s.plateTitle}>{photoOfTheWeek.title}</span>
+              <span>
+                {photoOfTheWeek.text} <b>{photoOfTheWeek.county}</b>
+              </span>
+            </figcaption>
+          </figure>
+
+          <div className={s.film}>
+            <ul>
+              {home.archive.galleryStrip.map((g, i) => (
+                <li key={i} data-reveal>
+                  <Link href={g.href} aria-label={getPhoto(g.photo)?.alt ?? "Gallery"}>
+                    <Photo id={g.photo} decorative className={s.frame} sizes="220px" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ VII. Join ============ */}
+      <section id="join" className={`${s.sec} ${s.join}`}>
+        <div className="wrap">
+          <header className={s.joinHead}>
+            <h2 className={s.joinTitle} data-reveal>
+              {home.support.title}
+            </h2>
+            <p className={s.joinText} data-reveal>
+              {home.support.text}
+            </p>
+          </header>
+
+          <div className={s.joinGrid}>
+            <div className={s.joinCol} data-reveal>
+              <h3>{home.involved.contributeTitle}</h3>
+              <p>{home.involved.contributeText}</p>
+              <Link href="/contact?topic=work" className={`${s.btn} ${s.btnInk}`}>
                 {home.involved.contributeButton}
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Newsletter */}
-      <section id="newsletter" className="sec ground-sand">
-        <div className="wrap wrap--mid stack stack--l" style={{ alignItems: "center", textAlign: "center" }}>
-          <span className="acc" data-reveal="fade">
-            <b>The monthly letter</b>
-          </span>
-          <h2 className="t-display" data-split>
-            {home.newsletter.title}
-          </h2>
-          <p className="t-lead t-muted t-measure" data-reveal>
-            {home.newsletter.text}
-          </p>
-          <form className="inline-form" data-reveal aria-label="Newsletter">
-            <label htmlFor="home-email" className="sr-only">
-              Email address
-            </label>
-            <input id="home-email" type="email" placeholder="Your email address" />
-            <button type="button" className="btn btn--sun">
-              {home.newsletter.button}
-            </button>
-          </form>
-        </div>
-      </section>
-
-      {/* 10 · About */}
-      <section id="about" className="sec ground-paper">
-        <div className="wrap stack stack--xl">
-          <SecHead
-            num={10}
-            title={home.about.title}
-            action={
-              <Link href="/about" className="link-arrow">
-                Our story
-              </Link>
-            }
-          />
-          <div id="mission" className="split-2" style={{ alignItems: "start" }}>
-            {missionVision.map((m) => (
-              <div key={m.kicker} className="stack stack--s" data-reveal>
-                <span className="acc">
-                  <b>{m.kicker}</b>
-                </span>
-                <p className="t-h3 t-italic" style={{ fontWeight: 400 }}>
-                  “{m.text}”
-                </p>
-              </div>
-            ))}
-          </div>
-          <div id="founders" className="stack stack--l">
-            <span className="acc" data-reveal="fade">
-              <b>{home.about.foundersTitle}</b>
-            </span>
-            <div className="grid grid--l">
-              {founders.map((f, i) => (
-                <Link key={f.name} href="/founders" className="card" data-reveal style={{ display: "grid", gridTemplateColumns: "minmax(120px, 2fr) 3fr", gap: "var(--space-m)", alignItems: "center" }}>
-                  <Photo id={f.photo} decorative className={`shard ${i ? "shard--c" : "shard--b"}`} sizes="200px" style={{ aspectRatio: "4 / 5", background: "var(--sand)" }} />
-                  <span className="stack stack--xs">
-                    <span className="t-display">{f.name}</span>
-                    <span className="t-mono" style={{ color: "var(--laterite)" }}>
-                      {f.role}
-                    </span>
-                  </span>
+            <div className={s.joinCol} data-reveal>
+              <h3>Fund a journey</h3>
+              <p>Every coffee or gift goes straight into the next trip: fuel, film and days in the field.</p>
+              <div className={s.joinActions}>
+                <a href={links.buyMeACoffee} className={`${s.btn} ${s.btnInk}`}>
+                  {home.support.coffeeButton}
+                </a>
+                <Link href="/support#donate" className={`${s.btn} ${s.btnLine}`}>
+                  {home.support.donateButton}
                 </Link>
-              ))}
+              </div>
+            </div>
+
+            <div className={s.joinCol} data-reveal>
+              <h3>{home.about.title}</h3>
+              <p>Founded by {founders.map((f) => f.name).join(" & ")}, in honour of our dad. {home.diaspora.text}</p>
+              <Link href="/about" className={`${s.btn} ${s.btnLine}`}>
+                Meet the founders
+              </Link>
             </div>
           </div>
-          <div id="ethics" className="stack stack--l">
-            <span className="acc" data-reveal="fade">
-              <b>{home.about.ethicsTitle}</b>
-            </span>
-            <TagGrid items={ethics.map((e) => ({ kicker: e.kicker, text: e.text }))} min={240} />
-          </div>
         </div>
       </section>
-
-      {/* Support */}
-      <section id="support" className="sec ground-laterite">
-        <div className="wrap wrap--mid stack stack--l" style={{ alignItems: "center", textAlign: "center" }}>
-          <span className="t-hand" data-reveal>
-            every piece counts
-          </span>
-          <h2 className="t-display-xl" data-split>
-            {home.support.title}
-          </h2>
-          <p className="t-lead t-measure" data-reveal>
-            {home.support.text}
-          </p>
-          <div className="row" style={{ justifyContent: "center" }} data-reveal>
-            <a href={links.buyMeACoffee} className="btn btn--light">
-              {home.support.coffeeButton}
-            </a>
-            <Link href="/support#donate" className="btn btn--ghost">
-              {home.support.donateButton}
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
