@@ -13,6 +13,7 @@ setDefaultAutoSelectFamilyAttemptTimeout(2000);
  * - `site_content_history`: every saved version of each file, so any edit can be undone
  * - `site_media`: uploaded photos
  * - `admin_login_attempts`: failed sign-ins, so password guessing is slowed on every server
+ * - `program_interest`: “Register interest” forms sent from the program pages
  * Files in /content are the starting point for anything not yet edited.
  */
 
@@ -57,6 +58,17 @@ export async function db() {
       bytes bytea not null,
       content_type text not null,
       created_at timestamptz not null default now()
+    )`;
+    await sql`create table if not exists program_interest (
+      id bigserial primary key,
+      program text not null,
+      contact_name text not null,
+      email text not null,
+      phone text not null,
+      county text not null,
+      consent_at timestamptz not null,
+      created_at timestamptz not null default now(),
+      unique (program, email)
     )`;
     await sql`create table if not exists admin_login_attempts (
       key text primary key,
@@ -187,4 +199,48 @@ export async function recordLoginFailure(key: string, minutes: number) {
 export async function clearLoginFailures(key: string) {
   const sql = await db();
   await sql`delete from admin_login_attempts where key = ${key}`;
+}
+
+// ---------- Program interest ----------
+
+export type Interest = { program: string; contactName: string; email: string; phone: string; county: string };
+export type InterestRow = Interest & { id: string; createdAt: string };
+
+/** Saves a "Register interest" form. Sending the same email for the same program again updates the details. */
+export async function saveInterest(i: Interest) {
+  const sql = await db();
+  await sql`insert into program_interest (program, contact_name, email, phone, county, consent_at)
+            values (${i.program}, ${i.contactName}, ${i.email}, ${i.phone}, ${i.county}, now())
+            on conflict (program, email) do update set
+              contact_name = excluded.contact_name, phone = excluded.phone, county = excluded.county, consent_at = now()`;
+}
+
+/** Everyone who has registered interest, newest first. */
+export async function listInterest(): Promise<InterestRow[]> {
+  const sql = await db();
+  const rows = (await sql`select id::text, program, contact_name, email, phone, county, created_at from program_interest order by id desc`) as {
+    id: string;
+    program: string;
+    contact_name: string;
+    email: string;
+    phone: string;
+    county: string;
+    created_at: string | Date;
+  }[];
+  return rows.map((r) => ({
+    id: r.id,
+    program: r.program,
+    contactName: r.contact_name,
+    email: r.email,
+    phone: r.phone,
+    county: r.county,
+    createdAt: new Date(r.created_at).toISOString(),
+  }));
+}
+
+/** Removes one registration, e.g. when someone asks for their details to be deleted. */
+export async function deleteInterest(id: string) {
+  if (!/^d{1,18}$/.test(id)) return;
+  const sql = await db();
+  await sql`delete from program_interest where id = ${id}::bigint`;
 }

@@ -191,5 +191,31 @@
   "events": {
     "partnerTitle": "Host or partner with us",
     "partnerText": "Schools, community groups and organisations can invite us for an exhibition, a talk or an essay club."
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "intro": "How Gae collects, uses and protects personal details shared with us. [Draft: please review before publishing, ideally against Kenya’s Data Protection Act, 2019.]",
+    "sections": [
+      {
+        "title": "Who we are",
+        "text": "Gae is a field archive of African knowledge, run by Naomi and Jeff from Kenya. You can reach us at [hello@your-domain]."
+      },
+      {
+        "title": "What we collect",
+        "text": "When you register interest in a program we collect the name of the parent, guardian or school contact, an email address, a phone number and a county. We do not ask for children’s names or details on this form."
+      },
+      {
+        "title": "Why we collect it",
+        "text": "Only to contact you about the program you registered for, such as when it opens or how to take part. We do not sell your details or share them with anyone else for marketing."
+      },
+      {
+        "title": "How long we keep it",
+        "text": "Until the program has opened and you have had the chance to join, or until you ask us to delete it. [Set a clear period, for example 12 months.]"
+      },
+      {
+        "title": "Your rights",
+        "text": "You can ask to see, correct or delete the details we hold about you, or withdraw your consent at any time, by writing to [hello@your-domain]."
+      }
+    ]
   }
 }

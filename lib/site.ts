@@ -9,7 +9,6 @@
 
 import { cache } from "react";
 import { loadContent, type Content } from "./content";
-import { buildNav } from "./nav";
 import { photoLookup, type PhotoId, type PhotoInfo } from "./photos";
 
 export type Topic = { slug: string; label: string; intro: string };
@@ -80,6 +79,20 @@ export type Region = { slug: string; name: string; text: string; bg: string; pho
 
 export type Artefact = { slug: string; name: string; community: string; county: string; text: string; photo: PhotoId };
 
+// ---------- Programs ----------
+
+export type Program = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Shown as a badge, e.g. "Coming soon". Leave empty for none. */
+  status: string;
+  button: string;
+  overview: string;
+  formTitle: string;
+  formText: string;
+};
+
 // ---------- Everything together ----------
 
 function buildSite(c: Content) {
@@ -126,7 +139,13 @@ function buildSite(c: Content) {
 
     photoList,
     getPhoto,
-    navSections: buildNav(c.nav, getPhoto),
+    /** The main menu: header, phone menu and footer. */
+    menu: c.nav,
+
+    programsPage: c.programs.page,
+    programs: c.programs.programs as Program[],
+    programForm: c.programs.form,
+    getProgram: (slug: string) => (c.programs.programs as Program[]).find((p) => p.slug === slug),
   };
 }
 
