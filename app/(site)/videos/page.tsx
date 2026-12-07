@@ -1,5 +1,5 @@
-import Photo from "@/components/photo";
 import type { Metadata } from "next";
+import Photo from "@/components/photo";
 import { NewsletterBlock, PageHero } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
@@ -13,27 +13,35 @@ export default async function VideosPage() {
   return (
     <>
       <PageHero
+        eyebrow="Films & interviews"
         title={pages.videos.title}
         hand={pages.videos.hand}
         intro={pages.videos.intro}
         crumbs={[{ label: "Videos" }]}
       />
-      <section className="container section stack-lg">
-        <div className="article-grid">
-          {pages.videos.items.map((v, i) => (
-            <a key={i} href={v.href} className="article-card">
-              <div className="video-thumb" style={{ background: "#3E4A3A", position: "relative", overflow: "hidden" }}>
-                <Photo id={v.photo} decorative sizes="(max-width: 700px) 100vw, 400px" style={{ position: "absolute", inset: 0 }} />
-                <span aria-hidden="true">▶</span>
-              </div>
-              <span className="kicker">YOUTUBE</span>
-              <span className="card-title-lg">{v.title}</span>
-            </a>
-          ))}
+      <section className="sec ground-night">
+        <div className="wrap stack stack--xl">
+          <div className="grid grid--l">
+            {pages.videos.items.map((v, i) => (
+              <a key={i} href={v.href} className="card" data-reveal>
+                <div className={`card__photo shard ${["", "shard--b", "shard--c"][i % 3]}`} style={{ aspectRatio: "16 / 9" }}>
+                  <Photo id={v.photo} decorative sizes="(max-width: 700px) 100vw, 640px" style={{ position: "absolute", inset: 0, background: "var(--olive)" }} />
+                  <span className="play" aria-hidden="true">
+                    <span>▶</span>
+                  </span>
+                </div>
+                <span className="card__meta">
+                  <b>YouTube</b>
+                  <span>Reel {String(i + 1).padStart(2, "0")}</span>
+                </span>
+                <span className="card__title">{v.title}</span>
+              </a>
+            ))}
+          </div>
+          <a href={links.youtube} className="btn btn--sun" style={{ alignSelf: "flex-start" }}>
+            Subscribe on YouTube
+          </a>
         </div>
-        <a href={links.youtube} className="see-more">
-          SUBSCRIBE ON YOUTUBE
-        </a>
       </section>
       <NewsletterBlock />
     </>

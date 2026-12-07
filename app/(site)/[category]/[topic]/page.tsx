@@ -27,15 +27,16 @@ export default async function TopicPage({ params }: Props) {
   return (
     <>
       <PageHero
-        eyebrow={category.label.toUpperCase()}
+        eyebrow={category.label}
         title={topic.label}
         intro={topic.intro}
-        color={category.color}
         crumbs={[{ label: category.label, href: `/${category.slug}` }, { label: topic.label }]}
       />
-      <section className="container section stack-lg">
-        <TopicChips base={`/${category.slug}`} topics={category.topics} active={topic.slug} />
-        <ArticleGrid items={articlesFor(category.slug, topic.slug)} />
+      <section className="sec ground-paper">
+        <div className="wrap stack stack--xl">
+          <TopicChips base={`/${category.slug}`} topics={category.topics} active={topic.slug} />
+          <ArticleGrid items={articlesFor(category.slug, topic.slug)} />
+        </div>
       </section>
       <NewsletterBlock />
     </>

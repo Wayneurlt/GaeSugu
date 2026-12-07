@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NewsletterBlock, PageHero } from "@/components/blocks";
+import { NewsletterBlock, PageHero, SecHead, TagGrid } from "@/components/blocks";
 import Photo from "@/components/photo";
 import { getSite } from "@/lib/site";
 
@@ -9,50 +9,47 @@ export const metadata: Metadata = {
   description: "Proper records of objects: what they are, who made them and how they are used.",
 };
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default async function ArtefactsPage() {
   const { artefacts, pages } = await getSite();
   return (
     <>
       <PageHero
-        eyebrow="THE ARCHIVE"
+        eyebrow="The Archive · Objects"
         title={pages.artefacts.title}
         hand={pages.artefacts.hand}
         intro={pages.artefacts.intro}
-        color="#EBD9B4"
         crumbs={[{ label: "The Archive", href: "/archive" }, { label: "Artefacts" }]}
       />
 
-      <section className="container section">
-        <div className="article-grid">
-          {artefacts.map((a) => (
-            <div key={a.slug} id={a.slug} className="article-card">
-              <Photo id={a.photo} className="article-card-photo" sizes="(max-width: 700px) 100vw, 400px" style={{ background: "#EBD9B4" }} />
-              <span className="kicker">
-                {a.community} · {a.county}
-              </span>
-              <span className="card-title-lg">{a.name}</span>
-              <span className="muted small">{a.text}</span>
-            </div>
-          ))}
+      <section className="sec ground-paper">
+        <div className="wrap">
+          <SecHead num={1} title="The collection" hand="each one recorded with its keepers" />
+          <div className="grid">
+            {artefacts.map((a, i) => (
+              <article key={a.slug} id={a.slug} className="card" data-reveal>
+                <Photo id={a.photo} className="card__photo shard" sizes="(max-width: 700px) 100vw, 420px" style={{ background: "var(--sand)" }} />
+                <span className="card__meta">
+                  <b>Object Nº {pad(i + 1)}</b>
+                  <span>{a.county}</span>
+                </span>
+                <h3 className="card__title">{a.name}</h3>
+                <span className="card__byline">{a.community}</span>
+                <p className="card__text">{a.text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-cream">
-        <div className="container section stack-lg">
-          <div className="section-head">
-            <h2 className="display-sm">{pages.artefacts.recordTitle}</h2>
-          </div>
-          <div className="topic-grid">
-            {pages.artefacts.record.map((r, i) => (
-              <div key={i} className="topic-card">
-                <span className="card-title-lg">{r.title}</span>
-                <span className="muted small">{r.text}</span>
-              </div>
-            ))}
-          </div>
-          <p className="muted" style={{ margin: 0 }}>
+      <section className="sec ground-sand">
+        <div className="wrap stack stack--xl">
+          <SecHead num={2} title={pages.artefacts.recordTitle} />
+          <TagGrid items={pages.artefacts.record.map((r) => ({ title: r.title, text: r.text }))} min={240} />
+          <p className="t-lead" data-reveal>
             Do you keep an object with a story?{" "}
-            <Link href="/contribute" className="underline-link">
+            <Link href="/contribute" className="link-line">
               Share it with us
             </Link>
             .

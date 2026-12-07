@@ -1,0 +1,277 @@
+/* ShardHero. The default rules are the static layout (no JavaScript, or
+   reduced motion): two stacked scenes, map already whole. The html.js-motion
+   rules at the bottom turn the wide layout into one pinned scene. */
+
+.hero {
+  position: relative;
+  color: var(--bone);
+  background: var(--forest);
+}
+
+/* ---------- Scene A: the opening photograph ---------- */
+.sceneA {
+  position: relative;
+  min-height: min(820px, calc(100svh - var(--header-h)));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.photoA {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  will-change: transform;
+}
+.shadeA {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(26 26 23 / 0.82) 0%, rgb(26 26 23 / 0.38) 48%, rgb(26 26 23 / 0.08) 100%),
+    linear-gradient(to right, rgb(26 26 23 / 0.35), transparent 60%);
+}
+.copyA {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(2rem, 6vh, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.title {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: var(--step-5);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.meaning {
+  margin: 0;
+  max-width: 36ch;
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--sand);
+}
+.footA {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-s) var(--gutter) var(--space-m);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+  color: rgb(243 238 228 / 0.78);
+  border-top: 1px solid rgb(243 238 228 / 0.22);
+}
+/* The cue only makes sense when the pieces actually gather. */
+.cue {
+  display: none;
+}
+:global(html.js-motion) .cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.cue svg {
+  animation: nudge 2.4s var(--ease-lift) infinite;
+}
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* ---------- Scene B: Africa, piece by piece ---------- */
+.sceneB {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--lake);
+  scroll-margin-top: 0;
+}
+.bgB {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.tint {
+  position: absolute;
+  inset: 0;
+  background: rgb(63 74 51 / 0.9);
+}
+.innerB {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vh, 6rem) var(--gutter) clamp(5rem, 12vh, 7.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-l);
+  align-items: center;
+}
+.copyB {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+.kicker {
+  letter-spacing: 0.34em;
+  color: var(--sand);
+}
+.exploreTitle {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(3.75rem, 8vw, 7.25rem);
+  line-height: 0.9;
+}
+.exploreTitle em {
+  font-style: italic;
+  color: var(--sunlit);
+}
+.hand {
+  font-family: var(--font-hand), cursive;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--bone);
+}
+.text {
+  margin: 0;
+  max-width: 26rem;
+  font-size: 1.3rem;
+  color: var(--bone);
+}
+.cta {
+  margin-top: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-bottom: 0.4em;
+  background: linear-gradient(var(--sunlit), var(--sunlit)) 0 100% / 100% 2px no-repeat;
+  transition: background-size var(--dur-quick) var(--ease-settle), color var(--dur-quick);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: flex-end;
+}
+.cta:hover {
+  text-decoration: none;
+  color: var(--sunlit);
+  background-size: 40% 2px;
+}
+.mapWrap {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.scallop {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 34px;
+  fill: var(--night);
+}
+
+/* ---------- The map ---------- */
+.map {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  overflow: visible;
+}
+.map text {
+  fill: var(--bone);
+}
+.labels text {
+  paint-order: stroke;
+  stroke: rgb(26 26 23 / 0.35);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.labelDisplay {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+}
+.labelMono {
+  font-family: var(--font-mono);
+}
+.labelHand {
+  font-family: var(--font-hand), cursive;
+}
+.regionLabels text {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  fill-opacity: 0.92;
+}
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.6s var(--ease-settle) infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@media (max-width: 899px) {
+  .innerB {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    max-width: 14ch;
+  }
+}
+
+/* ---------- Wide + motion: one pinned scene ---------- */
+@media (min-width: 900px) {
+  :global(html.js-motion) .hero {
+    display: grid;
+    height: 100svh;
+    min-height: 640px;
+    overflow: hidden;
+  }
+  :global(html.js-motion) .sceneA,
+  :global(html.js-motion) .sceneB {
+    grid-area: 1 / 1;
+    min-height: 0;
+  }
+  /* At the very top the header still takes space, so lift the copy clear of the fold. */
+  :global(html.js-motion) .sceneA {
+    padding-bottom: var(--header-h);
+  }
+  :global(html.js-motion) .sceneB {
+    display: flex;
+    align-items: center;
+    background: transparent;
+  }
+  :global(html.js-motion) .innerB {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+  /* Hidden until GSAP takes over, so nothing flashes before the scene is built.
+     If the script never runs, the gate in app/layout.tsx drops js-motion and all of this is undone. */
+  :global(html.js-motion) .bgB,
+  :global(html.js-motion) .shards,
+  :global(html.js-motion) .hero [data-coast],
+  :global(html.js-motion) .hero [data-kenya],
+  :global(html.js-motion) .hero [data-pin],
+  :global(html.js-motion) .hero [data-label],
+  :global(html.js-motion) .hero [data-b-item],
+  :global(html.js-motion) .hero [data-b-title] {
+    visibility: hidden;
+  }
+}
+
+/* Headline waits for its line-by-line entrance whenever motion is on. */
+:global(html.js-motion) .hero [data-hero-split],
+:global(html.js-motion) .hero [data-intro] {
+  visibility: hidden;
+}

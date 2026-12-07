@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArticleGrid, NewsletterBlock, PageHero } from "@/components/blocks";
+import { ArticleGrid, NewsletterBlock, PageHero, SecHead } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,35 +10,39 @@ export const metadata: Metadata = {
 
 export default async function ArticlesPage() {
   const { articleCategories, articles, articlesFor, pages } = await getSite();
+  const sections = articleCategories.filter((c) => articlesFor(c.slug).length > 0);
   return (
     <>
       <PageHero
+        eyebrow="Stories"
         title={pages.articles.title}
         hand={pages.articles.hand}
         intro={pages.articles.intro}
         crumbs={[{ label: "Articles" }]}
       />
-      <section className="container section stack-lg">
-        <div className="section-head">
-          <h2 className="display-sm">Latest</h2>
+      <section className="sec ground-paper">
+        <div className="wrap">
+          <SecHead num={1} title="Latest" hand="fresh from the road" />
+          <ArticleGrid items={articles} />
         </div>
-        <ArticleGrid items={articles} />
       </section>
-      {articleCategories.map((c) => {
-        const items = articlesFor(c.slug);
-        if (items.length === 0) return null;
-        return (
-          <section key={c.slug} className="container section-tight stack-lg">
-            <div className="section-head split">
-              <h2 className="display-sm">{c.label}</h2>
-              <Link href={`/${c.slug}`} className="see-more">
-                VIEW ALL
-              </Link>
-            </div>
-            <ArticleGrid items={items} />
-          </section>
-        );
-      })}
+      {sections.map((c, i) => (
+        <section key={c.slug} className={`sec ${i % 2 ? "ground-paper" : "ground-cream"}`}>
+          <div className="wrap">
+            <SecHead
+              num={i + 2}
+              title={c.label}
+              hand={c.tagline}
+              action={
+                <Link href={`/${c.slug}`} className="link-arrow">
+                  View all
+                </Link>
+              }
+            />
+            <ArticleGrid items={articlesFor(c.slug)} />
+          </div>
+        </section>
+      ))}
       <NewsletterBlock />
     </>
   );

@@ -13,22 +13,27 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHero
+        eyebrow="Say hello"
         title={pages.contact.title}
         hand={pages.contact.hand}
         intro={pages.contact.intro}
         crumbs={[{ label: "Contact" }]}
       />
-      <section className="container section contact">
-        <ContactForm topic={isContactTopic(topic) ? topic : undefined} />
-        <div className="contact-info stack-sm">
-          <span className="kicker">EMAIL</span>
-          <span>{links.email}</span>
-          <span className="kicker" style={{ marginTop: 16 }}>
-            FOLLOW
-          </span>
-          <a href={links.youtube}>YouTube</a>
-          <a href={links.instagram}>Instagram</a>
-          <a href={links.tiktok}>TikTok</a>
+      <section className="sec ground-paper">
+        <div className="wrap split-2" style={{ alignItems: "start", gridTemplateColumns: "minmax(0, 7fr) minmax(0, 4fr)" }}>
+          <div data-reveal>
+            <ContactForm topic={isContactTopic(topic) ? topic : undefined} />
+          </div>
+          <aside className="tag" data-reveal>
+            <span className="t-mono">Write to us</span>
+            <span className="card__title">{links.email}</span>
+            <span className="t-mono" style={{ marginTop: "var(--space-m)" }}>
+              Follow the road
+            </span>
+            <a href={links.youtube} className="link-arrow">YouTube</a>
+            <a href={links.instagram} className="link-arrow">Instagram</a>
+            <a href={links.tiktok} className="link-arrow">TikTok</a>
+          </aside>
         </div>
       </section>
     </>

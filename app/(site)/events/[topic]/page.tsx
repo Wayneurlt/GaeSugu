@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { EventList, NewsletterBlock, PageHero, TopicChips } from "@/components/blocks";
 import { getSite } from "@/lib/site";
@@ -29,22 +30,15 @@ export default async function EventTopicPage({ params }: Props) {
   return (
     <>
       <PageHero
-        eyebrow="EVENTS"
+        eyebrow="Events"
         title={topic.label}
         intro={topic.intro}
-        color={category.color}
         crumbs={[{ label: category.label, href: "/events" }, { label: topic.label }]}
       />
-      <section className="container section-tight">
-        <TopicChips base="/events" topics={category.topics} active={topic.slug} />
-      </section>
-      <section className="bg-forest">
-        <div className="container events">
-          {items.length > 0 ? (
-            <EventList items={items} />
-          ) : (
-            <p style={{ margin: 0 }}>Nothing scheduled yet. Sign up below to hear first.</p>
-          )}
+      <section className="sec ground-forest" style={{ "--ticket-ground": "var(--forest)" } as CSSProperties}>
+        <div className="wrap wrap--mid stack stack--xl">
+          <TopicChips base="/events" topics={category.topics} active={topic.slug} />
+          {items.length > 0 ? <EventList items={items} /> : <p className="t-lead">Nothing scheduled yet. Sign up below to hear first.</p>}
         </div>
       </section>
       <NewsletterBlock />

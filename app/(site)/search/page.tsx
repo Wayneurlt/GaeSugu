@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArticleGrid, PageHero } from "@/components/blocks";
+import { ArticleGrid, PageHero, SecHead, TagGrid } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,39 +28,35 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <PageHero title="Search" hand="find a piece" crumbs={[{ label: "Search" }]} />
-      <section className="container section stack-lg">
-        <form action="/search" className="search-form" role="search">
-          <label htmlFor="q" className="sr-only">
-            Search the archive
-          </label>
-          <input id="q" name="q" type="search" defaultValue={query} placeholder="Owls, rainmakers, Kajiado…" autoFocus />
-          <button type="submit" className="btn btn-solid">
-            SEARCH
-          </button>
-        </form>
+      <PageHero eyebrow="Search the archive" title="Search" hand="find a piece" crumbs={[{ label: "Search" }]} />
+      <section className="sec ground-paper">
+        <div className="wrap stack stack--xl">
+          <form action="/search" className="search-inline" role="search" style={{ maxWidth: 820 }}>
+            <label htmlFor="q" className="sr-only">
+              Search the archive
+            </label>
+            <input id="q" name="q" type="search" defaultValue={query} placeholder="Owls, rainmakers, Kajiado…" autoFocus style={{ fontSize: "var(--step-3)", fontFamily: "var(--font-display), serif" }} />
+            <button type="submit">SEARCH →</button>
+          </form>
 
-        {q && (
-          <>
-            {foundTopics.length > 0 && (
-              <div className="stack-md">
-                <h2 className="display-sm">Sections</h2>
-                <div className="topic-grid">
-                  {foundTopics.map((t) => (
-                    <Link key={t.href} href={t.href} className="topic-card">
-                      <span className="card-title-lg">{t.label}</span>
-                      <span className="muted small">{t.intro}</span>
-                    </Link>
-                  ))}
+          {q && (
+            <>
+              <p className="t-mono t-muted">
+                {foundTopics.length + foundArticles.length} pieces found for “{query}”
+              </p>
+              {foundTopics.length > 0 && (
+                <div>
+                  <SecHead num={1} title="Sections" />
+                  <TagGrid items={foundTopics.map((t) => ({ title: t.label, text: t.intro, href: t.href }))} />
                 </div>
+              )}
+              <div>
+                <SecHead num={foundTopics.length > 0 ? 2 : 1} title="Stories" />
+                <ArticleGrid items={foundArticles} empty={`Nothing yet for “${query}”. Try another word.`} />
               </div>
-            )}
-            <div className="stack-md">
-              <h2 className="display-sm">Stories</h2>
-              <ArticleGrid items={foundArticles} empty={`Nothing yet for “${query}”. Try another word.`} />
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
       </section>
     </>
   );

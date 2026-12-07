@@ -8,17 +8,26 @@ export default async function NotFound() {
   return (
     <>
       <Header sections={navSections} coffeeHref={links.buyMeACoffee} />
-      <main>
-    <section className="container mid section center stack-md">
-      <span className="hand terracotta">a missing piece</span>
-      <h1 className="display-lg">We could not find that page.</h1>
-      <p className="muted" style={{ margin: 0 }}>
-        It may have moved, or it is a piece we have not picked up yet.
-      </p>
-      <Link href="/" className="see-more">
-        BACK HOME
-      </Link>
-    </section>
+      <main id="main">
+        <section className="sec ground-sand contours" style={{ minHeight: "70svh", display: "grid", alignItems: "center" }}>
+          <div className="wrap wrap--mid stack stack--l" style={{ alignItems: "center", textAlign: "center" }}>
+            <span className="acc">
+              <b>Error 404</b> A missing piece
+            </span>
+            <h1 className="t-display-xl">
+              This piece hasn’t been <em>found yet.</em>
+            </h1>
+            <p className="t-lead t-muted t-measure">It may have moved, or it is a piece we have not picked up yet.</p>
+            <div className="row" style={{ justifyContent: "center" }}>
+              <Link href="/" className="btn btn--solid">
+                Back home
+              </Link>
+              <Link href="/search" className="btn btn--ghost">
+                Search the archive
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

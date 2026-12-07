@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NewsletterBlock, PageHero } from "@/components/blocks";
+import { NewsletterBlock, PageHero, SecHead, TagGrid } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,47 +12,36 @@ export default async function SupportPage() {
   return (
     <>
       <PageHero
+        eyebrow="Keep the record"
         title={pages.support.title}
         hand={pages.support.hand}
         intro={pages.support.intro}
-        color="#E8D3B8"
         crumbs={[{ label: "Support" }]}
       />
-      <section className="container section support-options">
-        <div className="support-option">
-          <span className="kicker">ONE-OFF</span>
-          <h2 className="card-title-xl">{pages.support.coffeeTitle}</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            {pages.support.coffeeText}
-          </p>
-          <a href={links.buyMeACoffee} className="btn btn-solid">
-            BUY US A COFFEE
-          </a>
-        </div>
-        <div id="donate" className="support-option">
-          <span className="kicker">ANY AMOUNT</span>
-          <h2 className="card-title-xl">{pages.support.donateTitle}</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            {pages.support.donateText}
-          </p>
-          <a href={links.donate} className="btn btn-outline">
-            DONATE
-          </a>
+      <section className="sec ground-laterite">
+        <div className="wrap split-2" style={{ alignItems: "stretch" }}>
+          <div className="tag" style={{ padding: "var(--space-xl) var(--space-l) var(--space-l) var(--space-xl)" }} data-reveal>
+            <span className="t-mono">One-off</span>
+            <h2 className="t-display">{pages.support.coffeeTitle}</h2>
+            <p className="card__text">{pages.support.coffeeText}</p>
+            <a href={links.buyMeACoffee} className="btn btn--solid" style={{ alignSelf: "flex-start", marginTop: "auto" }}>
+              Buy us a coffee
+            </a>
+          </div>
+          <div id="donate" className="tag" style={{ padding: "var(--space-xl) var(--space-l) var(--space-l) var(--space-xl)" }} data-reveal>
+            <span className="t-mono">Any amount</span>
+            <h2 className="t-display">{pages.support.donateTitle}</h2>
+            <p className="card__text">{pages.support.donateText}</p>
+            <a href={links.donate} className="btn btn--ghost" style={{ alignSelf: "flex-start", marginTop: "auto" }}>
+              Donate
+            </a>
+          </div>
         </div>
       </section>
-      <section className="bg-cream">
-        <div className="container section stack-lg">
-          <div className="section-head">
-            <h2 className="display-sm">{pages.support.usesTitle}</h2>
-          </div>
-          <div className="topic-grid">
-            {pages.support.uses.map((u, i) => (
-              <div key={i} className="topic-card">
-                <span className="card-title-lg">{u.title}</span>
-                <span className="muted small">{u.text}</span>
-              </div>
-            ))}
-          </div>
+      <section className="sec ground-paper">
+        <div className="wrap">
+          <SecHead num={2} title={pages.support.usesTitle} hand="where every shilling goes" />
+          <TagGrid items={pages.support.uses.map((u) => ({ title: u.title, text: u.text }))} min={240} />
         </div>
       </section>
       <NewsletterBlock />

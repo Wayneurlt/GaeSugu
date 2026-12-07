@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { EventList, NewsletterBlock, PageHero, TopicChips } from "@/components/blocks";
+import { EventList, NewsletterBlock, PageHero, SecHead, TopicChips } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,29 +15,30 @@ export default async function EventsPage() {
   return (
     <>
       <PageHero
+        eyebrow="Gather with us"
         title={category.label}
         hand={category.tagline}
         intro={category.intro}
-        color={category.color}
         crumbs={[{ label: category.label }]}
       />
-      <section className="container section-tight">
-        <TopicChips base="/events" topics={category.topics} />
-      </section>
-      <section className="bg-forest">
-        <div className="container events">
+      <section className="sec ground-forest" style={{ "--ticket-ground": "var(--forest)" } as CSSProperties}>
+        <div className="wrap wrap--mid stack stack--xl">
+          <TopicChips base="/events" topics={category.topics} />
           <EventList items={events} />
         </div>
       </section>
-      <section className="container mid section stack-md">
-        <h2 className="display-sm">{pages.events.partnerTitle}</h2>
-        <p className="muted" style={{ margin: 0 }}>
-          {pages.events.partnerText}{" "}
-          <Link href="/contact" className="underline-link">
-            Get in touch
-          </Link>
-          .
-        </p>
+      <section className="sec ground-paper">
+        <div className="wrap split-2">
+          <SecHead num={2} title={pages.events.partnerTitle} />
+          <div className="stack">
+            <p className="t-lead t-muted" data-reveal>
+              {pages.events.partnerText}
+            </p>
+            <Link href="/contact?topic=partner" className="btn btn--solid" style={{ alignSelf: "flex-start" }} data-reveal>
+              Get in touch
+            </Link>
+          </div>
+        </div>
       </section>
       <NewsletterBlock />
     </>

@@ -97,7 +97,7 @@
   flex-direction: column;
   gap: 18px;
 }
-.a-login-brand { font-family: "Cormorant Garamond", serif; font-size: 34px; letter-spacing: 0.24em; font-weight: 500; }
+.a-login-brand { font-family: var(--font-display), serif; font-size: 34px; letter-spacing: 0.24em; font-weight: 500; }
 .a-label { display: flex; flex-direction: column; gap: 6px; font-weight: 550; }
 .a-label .a-hint { font-weight: 400; }
 

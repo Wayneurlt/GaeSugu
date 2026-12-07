@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ContactForm, PageHero } from "@/components/blocks";
+import { ContactForm, PageHero, SecHead, TagGrid } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -8,65 +8,74 @@ export const metadata: Metadata = {
   description: "Photographers, writers, researchers and knowledge-holders: share a story or photograph with us.",
 };
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default async function ContributePage() {
   const { ethics, pages } = await getSite();
   return (
     <>
       <PageHero
-        eyebrow="GET INVOLVED"
+        eyebrow="Get involved"
         title={pages.contribute.title}
         hand={pages.contribute.hand}
         intro={pages.contribute.intro}
-        color="#D6DFC4"
         crumbs={[{ label: "Contribute" }]}
       />
 
-      <section className="container section stack-lg">
-        <div className="section-head">
-          <h2 className="display-sm">{pages.contribute.wantedTitle}</h2>
-        </div>
-        <div className="topic-grid">
-          {pages.contribute.wanted.map((w, i) => (
-            <div key={i} className="topic-card">
-              <span className="card-title-lg">{w.title}</span>
-              <span className="muted small">{w.text}</span>
-            </div>
-          ))}
+      <section className="sec ground-paper">
+        <div className="wrap">
+          <SecHead num={1} title={pages.contribute.wantedTitle} />
+          <TagGrid items={pages.contribute.wanted.map((w) => ({ title: w.title, text: w.text }))} min={240} />
         </div>
       </section>
 
-      <section className="bg-cream">
-        <div className="container section stack-lg">
-          <div className="section-head">
-            <h2 className="display-sm">{pages.contribute.ethicsTitle}</h2>
-            <Link href="/about#ethics" className="see-more">
-              OUR ETHICS
-            </Link>
-          </div>
-          <div className="topic-grid">
-            {ethics.map((e) => (
-              <div key={e.kicker} className="topic-card">
-                <span className="kicker">{e.kicker}</span>
-                <span className="muted small">{e.text}</span>
-              </div>
+      <section className="sec ground-forest">
+        <div className="wrap">
+          <SecHead
+            num={2}
+            title={pages.contribute.ethicsTitle}
+            action={
+              <Link href="/about#ethics" className="link-arrow">
+                Our ethics
+              </Link>
+            }
+          />
+          <ol className="index-list">
+            {ethics.map((e, i) => (
+              <li key={e.kicker} data-reveal>
+                <div>
+                  <span className="index-list__num">{pad(i + 1)}</span>
+                  <span className="stack stack--xs">
+                    <span className="t-h3">{e.kicker.charAt(0) + e.kicker.slice(1).toLowerCase()}</span>
+                    <span className="t-muted">{e.text}</span>
+                  </span>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section id="submit" className="container section contact">
-        <ContactForm
-          topic="work"
-          extra={
-            <label>
-              Link to your work (optional)
-              <input type="url" name="link" placeholder="Google Drive, Dropbox, a website…" />
-            </label>
-          }
-        />
-        <div className="contact-info stack-sm">
-          <span className="kicker">{pages.contribute.creditTitle}</span>
-          <span className="muted">{pages.contribute.creditText}</span>
+      <section id="submit" className="sec ground-paper">
+        <div className="wrap">
+          <SecHead num={3} title="Send us your work" hand="we read everything" />
+          <div className="split-2" style={{ alignItems: "start", gridTemplateColumns: "minmax(0, 7fr) minmax(0, 4fr)" }}>
+            <div data-reveal>
+              <ContactForm
+                topic="work"
+                extra={
+                  <label className="field">
+                    Link to your work (optional)
+                    <input type="url" name="link" placeholder="Google Drive, Dropbox, a website…" />
+                  </label>
+                }
+              />
+            </div>
+            <aside className="tag" data-reveal>
+              <span className="t-mono">{pages.contribute.creditTitle}</span>
+              <span className="card__text">{pages.contribute.creditText}</span>
+            </aside>
+          </div>
         </div>
       </section>
     </>

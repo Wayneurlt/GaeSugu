@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-
 import { Founders, PageHero, SupportBlock } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
@@ -13,12 +12,13 @@ export default async function FoundersPage() {
   return (
     <>
       <PageHero
+        eyebrow="The people"
         title={pages.founders.title}
         hand={pages.founders.hand}
         intro={pages.founders.intro}
         crumbs={[{ label: "Our Founders" }]}
       />
-      <Founders withHeading={false} />
+      <Founders title={null} />
       <SupportBlock />
     </>
   );

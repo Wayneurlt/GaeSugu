@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Photo from "@/components/photo";
 import { notFound } from "next/navigation";
-import { ArticleGrid, Prose, SupportBlock } from "@/components/blocks";
+import { ArticleGrid, Crumbs, Prose, SecHead, SupportBlock } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,54 +27,60 @@ export default async function ArticlePage({ params }: Props) {
   const related = articlesFor(article.category)
     .filter((a) => a.slug !== article.slug)
     .slice(0, 3);
+  const crumbs = [
+    { label: category?.label ?? "Articles", href: `/${article.category}` },
+    ...(topic ? [{ label: topic.label, href: `/${article.category}/${topic.slug}` }] : []),
+  ];
 
   return (
     <>
-      <article className="container mid article-page">
-        <nav aria-label="Breadcrumb" className="crumbs">
-          <Link href="/">Home</Link> / <Link href={`/${article.category}`}>{category?.label}</Link>
-          {topic && (
-            <>
-              {" "}
-              / <Link href={`/${article.category}/${topic.slug}`}>{topic.label}</Link>
-            </>
-          )}
-        </nav>
-        <header className="center stack-sm">
-          <span className="kicker">{(topic?.label ?? category?.label ?? "").toUpperCase()}</span>
-          <h1 className="article-title">{article.title}</h1>
-          <p className="lead muted" style={{ maxWidth: 680 }}>
+      <article>
+        <header className="wrap wrap--mid article-head">
+          <Crumbs items={crumbs} />
+          <span className="acc" data-reveal="fade">
+            <b>{topic?.label ?? category?.label}</b> {article.county}
+          </span>
+          <h1 className="article-title" data-split>
+            {article.title}
+          </h1>
+          <p className="t-lead t-muted t-measure" data-reveal>
             {article.excerpt}
           </p>
-          <span className="byline">
-            By {article.author} | {article.county} | {article.minutes} mins
+          <span className="t-mono t-small" data-reveal>
+            By {article.author} · {article.county} · {article.minutes} min read
           </span>
         </header>
-        {article.photo ? (
-          <Photo id={article.photo} priority sizes="(max-width: 960px) 100vw, 920px" style={{ background: article.color, height: 480 }} />
-        ) : (
-          <div className="photo" style={{ background: article.color, height: 480 }}>
-            <span className="placeholder-note muted">[LEAD PHOTO + caption]</span>
+        <div className="wrap">
+          <figure className="stack stack--xs" data-reveal="clip">
+            <Photo
+              id={article.photo}
+              priority
+              className="article-lead shard shard--b"
+              sizes="(max-width: 1320px) 100vw, 1270px"
+              style={{ background: "var(--sand)" }}
+            />
+            <figcaption className="t-mono t-small t-muted">Plate I · {article.county}</figcaption>
+          </figure>
+        </div>
+        <div className="wrap">
+          <div className="prose">
+            <Prose text={article.body} />
+            {article.note && <p className="prose__note">{article.note}</p>}
           </div>
-        )}
-        <div className="prose">
-          <Prose text={article.body} />
-          {article.note && (
-            <p className="muted small">
-              <em>{article.note}</em>
-            </p>
-          )}
         </div>
       </article>
       {related.length > 0 && (
-        <section className="bg-cream">
-          <div className="container section stack-lg">
-            <div className="section-head split">
-              <h2 className="display-sm">More from {category?.label}</h2>
-              <Link href={`/${article.category}`} className="see-more">
-                VIEW ALL
-              </Link>
-            </div>
+        <section className="sec ground-cream">
+          <div className="wrap">
+            <SecHead
+              num="→"
+              title={`More from ${category?.label}`}
+              action={
+                <Link href={`/${article.category}`} className="link-arrow">
+                  View all
+                </Link>
+              }
+            />
             <ArticleGrid items={related} />
           </div>
         </section>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Founders, Journey, SupportBlock, WhyNature } from "@/components/blocks";
+import { Crumbs, Founders, Journey, SecHead, SupportBlock, TagGrid, WhyNature } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,48 +11,50 @@ export default async function AboutPage() {
   const { ethics, missionVision, pages } = await getSite();
   return (
     <>
-      <section className="bg-forest">
-        <div className="container narrow center stack-lg about">
-          <nav aria-label="Breadcrumb" className="crumbs light">
-            <Link href="/">Home</Link> / <span aria-current="page">About</span>
-          </nav>
-          <h1 className="display-xl">{pages.about.title}</h1>
-          <div className="gold-rule" />
-          {pages.about.paragraphs.map((text, i) => (
-            <p key={i} className="lead">
-              {text}
-            </p>
+      <section className="sec ground-night">
+        <div className="wrap wrap--mid stack stack--xl">
+          <Crumbs items={[{ label: "About" }]} />
+          <span className="acc" data-reveal="fade">
+            <b>Gae · Nº 01</b> About
+          </span>
+          <h1 className="t-display-xl" data-split>
+            {pages.about.title}
+          </h1>
+          <div className="stack stack--l" style={{ maxWidth: 760, marginLeft: "auto" }}>
+            {pages.about.paragraphs.map((text, i) => (
+              <p key={i} className={i === 0 ? "t-h3" : "t-lead t-muted"} style={i === 0 ? { fontWeight: 400 } : undefined} data-reveal>
+                {text}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="mission" className="sec ground-paper">
+        <div className="wrap split-2" style={{ alignItems: "start" }}>
+          {missionVision.map((m) => (
+            <div key={m.kicker} className="stack stack--s" data-reveal>
+              <span className="acc">
+                <b>{m.kicker}</b>
+              </span>
+              <p className="t-h2 t-italic">“{m.text}”</p>
+            </div>
           ))}
         </div>
       </section>
-      <section id="mission" className="container section topic-grid">
-        {missionVision.map((m) => (
-          <div key={m.kicker} className="topic-card">
-            <span className="kicker">{m.kicker}</span>
-            <span className="card-title-lg">{m.text}</span>
-          </div>
-        ))}
-      </section>
-      <WhyNature />
-      <section className="bg-cream">
-        <Journey />
-      </section>
-      <div id="founders">
-        <Founders />
+
+      <WhyNature num={2} />
+      <div id="journey">
+        <Journey num={3} />
       </div>
-      <section id="ethics" className="bg-cream">
-        <div className="container section stack-lg">
-          <div className="section-head">
-            <h2 className="display-sm">{pages.about.ethicsTitle}</h2>
-          </div>
-          <div className="topic-grid">
-            {ethics.map((e) => (
-              <div key={e.kicker} className="topic-card">
-                <span className="kicker">{e.kicker}</span>
-                <span className="muted small">{e.text}</span>
-              </div>
-            ))}
-          </div>
+      <div id="founders">
+        <Founders num={4} />
+      </div>
+
+      <section id="ethics" className="sec ground-cream">
+        <div className="wrap">
+          <SecHead num={5} title={pages.about.ethicsTitle} hand="how we work, wherever we go" />
+          <TagGrid items={ethics.map((e) => ({ kicker: e.kicker, text: e.text }))} min={240} />
         </div>
       </section>
       <SupportBlock />

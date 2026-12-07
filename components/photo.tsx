@@ -10,21 +10,21 @@ export default async function Photo({ id, ...props }: Omit<PhotoFrameProps, "pho
   return <PhotoFrame photo={getPhoto(id)} {...props} />;
 }
 
+/** Galleries and photo essays, each shown by its first photograph. */
 export function GalleryGrid({ items }: { items: Gallery[] }) {
   return (
-    <div className="article-grid">
-      {items.map((g) => (
-        <Link key={g.slug} href={`/photography/gallery/${g.slug}`} className="article-card">
-          <div className="gallery-cover">
-            {g.photos.length > 0
-              ? g.photos.slice(0, 3).map((id, i) => (
-                  <Photo key={`${id}-${i}`} id={id} decorative={i > 0} sizes={i === 0 ? "300px" : "150px"} style={{ background: g.colors[i] }} />
-                ))
-              : g.colors.slice(0, 3).map((c, i) => <span key={i} style={{ background: c }} />)}
-          </div>
-          <span className="kicker">{g.kind === "photo-essay" ? "PHOTO ESSAY" : "GALLERY"}</span>
-          <span className="card-title-lg">{g.title}</span>
-          <span className="muted small">{g.county}</span>
+    <div className="grid grid--l">
+      {items.map((g, n) => (
+        <Link key={g.slug} href={`/photography/gallery/${g.slug}`} className="card" data-reveal>
+          <Photo id={g.photos[0]} decorative className="card__photo card__photo--wide" sizes="(max-width: 700px) 100vw, 600px" style={{ background: "var(--sand)" }} />
+          <span className="card__meta">
+            <b>{g.kind === "photo-essay" ? "Photo essay" : "Gallery"}</b>
+            <span>Nº {String(n + 1).padStart(2, "0")}</span>
+          </span>
+          <span className="card__title">{g.title}</span>
+          <span className="card__byline">
+            {g.county} · {g.photos.length} plates
+          </span>
         </Link>
       ))}
     </div>
@@ -34,13 +34,22 @@ export function GalleryGrid({ items }: { items: Gallery[] }) {
 export async function PhotoOfTheWeek() {
   const { photoOfTheWeek } = await getSite();
   return (
-    <section className="potw">
-      <Photo id={photoOfTheWeek.photo} style={{ position: "absolute", inset: 0 }} />
-      <div className="potw-shade" aria-hidden="true" />
-      <div className="container potw-inner">
-        <span className="potw-label">PHOTO OF THE WEEK · {photoOfTheWeek.county.toUpperCase()}</span>
-        <h2 className="potw-title">{photoOfTheWeek.title}</h2>
-        <p className="potw-text">{photoOfTheWeek.text}</p>
+    <section className="plate">
+      <div className="plate__photo" data-parallax="0.12">
+        <Photo id={photoOfTheWeek.photo} sizes="100vw" style={{ position: "absolute", inset: 0 }} />
+      </div>
+      <div className="wrap plate__body">
+        <div className="stack">
+          <span className="acc" style={{ color: "rgb(247 241 230 / 0.8)" }}>
+            <b style={{ color: "var(--sunlit)" }}>Photo of the week</b> {photoOfTheWeek.county}
+          </span>
+          <h2 className="t-display-xl" data-split>
+            {photoOfTheWeek.title}
+          </h2>
+        </div>
+        <p className="t-lead" data-reveal>
+          {photoOfTheWeek.text}
+        </p>
       </div>
     </section>
   );
