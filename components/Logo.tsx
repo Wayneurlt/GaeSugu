@@ -11,7 +11,7 @@ type LogoMarkProps = {
 /** The Gae Sugu mark: birds flying across a sun setting over the horizon. */
 export function LogoMark({
   size = 44,
-  accent = "var(--sun)",
+  accent = "var(--logo)",
   ink = "var(--ink)",
   horizon = "#FFFFFF",
 }: LogoMarkProps) {

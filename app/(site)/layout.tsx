@@ -4,7 +4,7 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import { getSite } from "@/lib/site";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const { links } = await getSite();
+  const { links, menu } = await getSite();
   const socials = [
     { label: "Instagram", href: links.instagram },
     { label: "TikTok", href: links.tiktok },
@@ -13,7 +13,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <MotionProvider />
-      <Header coffeeHref={links.buyMeACoffee} socials={socials} />
+      <Header links={menu.links} supportLabel={menu.supportButton} coffeeHref={links.buyMeACoffee} socials={socials} />
       <main id="main">{children}</main>
       <Footer />
     </>

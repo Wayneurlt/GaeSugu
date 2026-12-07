@@ -4,7 +4,7 @@ import { Footer } from "@/components/blocks";
 import { getSite } from "@/lib/site";
 
 export default async function NotFound() {
-  const { links } = await getSite();
+  const { links, menu } = await getSite();
   const socials = [
     { label: "Instagram", href: links.instagram },
     { label: "TikTok", href: links.tiktok },
@@ -12,9 +12,9 @@ export default async function NotFound() {
   ];
   return (
     <>
-      <Header coffeeHref={links.buyMeACoffee} socials={socials} />
+      <Header links={menu.links} supportLabel={menu.supportButton} coffeeHref={links.buyMeACoffee} socials={socials} />
       <main id="main">
-        <section className="sec ground-sand contours" style={{ minHeight: "70svh", display: "grid", alignItems: "center" }}>
+        <section className="sec ground-sand contours" data-header="light" style={{ minHeight: "70svh", display: "grid", alignItems: "center" }}>
           <div className="wrap wrap--mid stack stack--l" style={{ alignItems: "center", textAlign: "center" }}>
             <h1 className="t-display-xl">
               This piece hasn’t been <em>found yet.</em>

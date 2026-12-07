@@ -18,7 +18,7 @@ export default async function ExplorePage() {
   const { articlesFor, pages, regions } = await getSite();
   return (
     <>
-      <section className="sec ground-sand">
+      <section className="sec ground-sand" data-header="light">
         <div className="wrap">
           <RouteLight className={`split-2 ${landing.mapScope}`}>
             <div className="stack stack--l">

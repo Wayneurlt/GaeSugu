@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="wrap wrap--mid article-head">
+        <header className="wrap wrap--mid article-head" data-header="light">
           <h1 className="article-title" data-split>
             {article.title}
           </h1>
