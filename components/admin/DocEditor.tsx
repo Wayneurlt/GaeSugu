@@ -26,6 +26,33 @@ type Props = {
 // ---------- Labels and hints ----------
 
 const LABELS: Record<string, string> = {
+  mosaicPhotos: "Cover photos (the moving mosaic)",
+  beginButton: "First button",
+  exploreButton: "Second button",
+  linkText: "Link text",
+  countriesCount: "Number of countries",
+  homeLine: "Line under “Kenya” in the list",
+  mapCaption: "Caption under the map",
+  quoteCaption: "Line under the quote",
+  themesTitle: "Themes heading",
+  themes: "Themes",
+  filmStrip: "Film strip photos",
+  notes: "Field notes",
+  cardHeading: "Small heading",
+  // Programs
+  summary: "Short description (on the card)",
+  status: "Badge",
+  button: "Button text",
+  overview: "Overview (on the program’s page)",
+  formTitle: "Form heading",
+  formText: "Form introduction",
+  consentText: "Consent sentence",
+  consentLinkText: "Consent link text",
+  thanks: "Thank-you message",
+  // Menu and footer
+  links: "Links",
+  supportButton: "Support button text",
+  titleItalic: "Title, second line (in italics)",
   href: "Link",
   linkHref: "Link",
   viewAllHref: "“View all” link",
@@ -73,6 +100,10 @@ const LABELS: Record<string, string> = {
 };
 
 const HINTS: Record<string, string> = {
+  status: "Shown as a yellow badge on the card and the program’s page, e.g. “Coming soon”. Leave empty for no badge.",
+  mosaicPhotos: "Up to 12 photos drift slowly behind the cover title. The first one is loaded first.",
+  overview: "Leave a blank line between paragraphs.",
+  countriesCount: "The last of the big yellow numbers.",
   href: "A page on this site, like /about or /articles/clan-totems, or a full web address starting with https://",
   slug: "Used in the page address. Lowercase letters, numbers and dashes only. Changing it changes the link.",
   bg: "Shown behind the photo while it loads.",
@@ -85,7 +116,7 @@ const HINTS: Record<string, string> = {
   kind: "Galleries and photo essays are listed on separate pages.",
 };
 
-const LONG_KEYS = new Set(["text", "intro", "excerpt", "bio", "note", "description", "siteDescription", "whoText", "contributeText", "addText", "partnerText", "creditText", "quote"]);
+const LONG_KEYS = new Set(["summary", "overview", "formText", "consentText", "thanks", "notes", "mapCaption", "fundText", "aboutText", "contributeText", "text", "intro", "excerpt", "bio", "note", "description", "siteDescription", "whoText", "contributeText", "addText", "partnerText", "creditText", "quote"]);
 const SELECT_KEYS: Record<string, { value: string; label: string }[]> = {
   kind: [
     { value: "gallery", label: "Gallery" },
@@ -99,6 +130,22 @@ const SELECT_KEYS: Record<string, { value: string; label: string }[]> = {
 };
 const isColour = (key: string, value: unknown) =>
   key === "bg" || key === "color" || (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value));
+
+/** Section titles for particular files, in the order the sections appear on the page. */
+const SECTION_LABELS: Record<string, Record<string, string>> = {
+  home: {
+    hero: "1. Cover",
+    idea: "2. The idea",
+    numbers: "3. The numbers",
+    route: "4. The route (Africa, piece by piece)",
+    stories: "5. Stories from the road",
+    species: "6. Species spotlight",
+    photoOfTheWeek: "7. Photo of the week",
+    join: "8. Help us gather the pieces",
+  },
+  programs: { page: "Programs page", programs: "Program cards", form: "Interest form" },
+  nav: { links: "Menu links (header, phone menu and footer)", supportButton: "Support button" },
+};
 
 function humanize(key: string) {
   if (LABELS[key]) return LABELS[key];
@@ -349,7 +396,7 @@ export default function DocEditor({ doc, initial, photos: initialPhotos, categor
           className="a-section"
           open={sections.length === 1 || (start.slug ? JSON.stringify(v).includes(`"slug":"${start.slug}"`) : i === 0)}
         >
-          <summary>{humanize(key)}</summary>
+          <summary>{SECTION_LABELS[doc.id]?.[key] ?? humanize(key)}</summary>
           <div className="a-section-body">
             <Field ctx={ctx} path={[key]} name={key} value={v} parent={value} hideLabel />
           </div>

@@ -20,8 +20,10 @@ function itemsLabel(id: keyof Content | "photos", c: Content, texts: number) {
       return `${plural(c.explore.regions.length, "region")}, ${c.explore.artefacts.length} artefacts`;
     case "categories":
       return plural(c.categories.categories.length, "section");
+    case "programs":
+      return plural(c.programs.programs.length, "program");
     case "nav":
-      return plural(c.nav.sections.length, "menu group");
+      return plural(c.nav.links.length, "menu link");
     case "photos":
       return plural(c.photos.photos.length, "photo");
     default:

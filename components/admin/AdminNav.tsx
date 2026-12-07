@@ -16,19 +16,20 @@ const main: Item[] = [
 ];
 
 const site: Item[] = [
+  { href: "/admin/edit/programs", label: "Programs", icon: "users" },
+  { href: "/admin/registrations", label: "Registrations", icon: "mail" },
   { href: "/admin/edit/photography", label: "Photography", icon: "camera" },
-  { href: "/admin/edit/events", label: "Events", icon: "calendar" },
 ];
 
 const pages = [
   { href: "/admin/edit/about", label: "About & founders" },
-  { href: "/admin/edit/explore", label: "Regions & artefacts" },
+  { href: "/admin/edit/explore", label: "Explore: regions" },
   { href: "/admin/edit/pages", label: "Other pages" },
-  { href: "/admin/edit/categories", label: "Sections & topics" },
+  { href: "/admin/edit/categories", label: "Story themes" },
 ];
 
 const more: Item[] = [
-  { href: "/admin/edit/nav", label: "Menu", icon: "menu" },
+  { href: "/admin/edit/nav", label: "Menu & footer links", icon: "menu" },
   { href: "/admin/edit/settings", label: "Settings", icon: "settings" },
 ];
 

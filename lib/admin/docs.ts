@@ -3,7 +3,7 @@ export const docs = [
   {
     id: "home",
     title: "Homepage",
-    description: "Every section of the front page: headings, text, cards, buttons and photos.",
+    description: "Every section of the front page, in order: cover, the idea, numbers, the route, stories, species, photo of the week and “Help us gather the pieces”.",
     view: "/",
   },
   {
@@ -11,6 +11,12 @@ export const docs = [
     title: "Articles",
     description: "Write, edit and add articles: title, summary, full text, section and lead photo.",
     view: "/stories",
+  },
+  {
+    id: "programs",
+    title: "Programs",
+    description: "The Programs page: add a program card, mark it “Coming soon”, and write its overview and interest form.",
+    view: "/programs",
   },
   {
     id: "photography",
@@ -39,7 +45,7 @@ export const docs = [
   {
     id: "pages",
     title: "Other pages",
-    description: "Headings and text on Stories, About, Support and Contact.",
+    description: "Headings and text on Stories, Explore, About, Support, Contact and the privacy notice.",
     view: "/about",
   },
   {
@@ -51,13 +57,13 @@ export const docs = [
   {
     id: "nav",
     title: "Menu",
-    description: "Not used at the moment: the menu is now a fixed list of the main pages.",
+    description: "The links in the header, the phone menu and the footer, and the Support button.",
     view: "/",
   },
   {
     id: "settings",
     title: "Settings & links",
-    description: "Social and donation links, email, footer, and the newsletter and support boxes.",
+    description: "Social and donation links, email, the footer text and newsletter sign-up, and the support box.",
     view: "/support",
   },
 ] as const;
