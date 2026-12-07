@@ -1,23 +1,16 @@
 import Link from "next/link";
-import Band from "@/components/landing/Band";
 import { LogoMark } from "./Logo";
 import { getSite } from "@/lib/site";
 import f from "./site-footer.module.css";
 
-const PAGES = [
-  { label: "Explore", href: "/explore" },
-  { label: "Stories", href: "/stories" },
-  { label: "Photography", href: "/photography" },
-];
-const US = [
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Support", href: "/support" },
-];
 
 /** Site footer: the monthly letter, the pages, and where to follow us. */
 export default async function SiteFooter() {
-  const { links, settings } = await getSite();
+  const { links, menu, settings } = await getSite();
+  // The menu links, split into two columns, with Support added to the second.
+  const half = Math.ceil(menu.links.length / 2);
+  const PAGES = menu.links.slice(0, half);
+  const US = [...menu.links.slice(half), { label: menu.supportButton, href: "/support" }];
   const follow = [
     { label: "Instagram", href: links.instagram },
     { label: "TikTok", href: links.tiktok },
@@ -26,12 +19,11 @@ export default async function SiteFooter() {
 
   return (
     <footer className={f.footer}>
-      <Band className={f.band} />
 
       <div className={`wrap ${f.letter}`}>
         <div className={f.letterHead}>
           <h2 className={f.title}>
-            Stories from home, <em>in your inbox.</em>
+            {settings.newsletterBlock.title} <em>{settings.newsletterBlock.titleItalic}</em>
           </h2>
         </div>
         <div className={f.letterForm}>
@@ -48,15 +40,12 @@ export default async function SiteFooter() {
 
       <div className={`wrap ${f.mid}`}>
         <div className={f.about}>
-          <LogoMark size={44} accent="var(--gold)" ink="var(--olive)" horizon="var(--olive)" />
-          <p>
-            <em>Gae</em> is a broken piece of a pot. We are gathering the scattered pieces of African knowledge, starting at
-            home in Kenya.
-          </p>
+          <LogoMark size={44} accent="var(--logo)" ink="var(--ink)" horizon="var(--ink)" />
+          <p>{settings.footer.about}</p>
         </div>
         <nav aria-label="Footer" className={f.cols}>
           <div>
-            <span className={f.colHead}>Read</span>
+            <span className={f.colHead}>Discover</span>
             <ul>
               {PAGES.map((p) => (
                 <li key={p.href}>
@@ -66,7 +55,7 @@ export default async function SiteFooter() {
             </ul>
           </div>
           <div>
-            <span className={f.colHead}>Gae Sugu</span>
+            <span className={f.colHead}>Gae</span>
             <ul>
               {US.map((p) => (
                 <li key={p.href}>

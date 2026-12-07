@@ -10,12 +10,14 @@
   },
   "email": "[hello@your-domain]",
   "footer": {
-    "note": "[email@gae.africa] · © 2026 Gae"
+    "note": "[email@gae.africa] · © 2026 Gae",
+    "about": "Gae is a broken piece of a pot. We are gathering the scattered pieces of African knowledge, starting at home in Kenya."
   },
   "newsletterBlock": {
-    "title": "STORIES FROM HOME, IN YOUR INBOX",
+    "title": "Stories from home,",
+    "titleItalic": "in your inbox.",
     "text": "New articles, photo essays and event invites from across Kenya. Free, once a month.",
-    "button": "SIGN UP"
+    "button": "Sign up"
   },
   "supportBlock": {
     "title": "Help us keep the record.",

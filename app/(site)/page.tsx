@@ -16,34 +16,25 @@ const COLUMNS = 4;
 
 export default async function Home() {
   const site = await getSite();
-  const { home, articles, regions, photoList, photoOfTheWeek, founders, links, getCategory, getPhoto } = site;
+  const { home, articles, regions, photoList, photoOfTheWeek, links, getCategory, getPhoto } = site;
 
-  // Hero mosaic: every photo the homepage already uses, the hero photo first, dealt into columns.
-  const pool = unique<string>([
-    home.hero.photo,
-    home.biodiversity.spotlight.photo,
-    home.explore.backgroundPhoto,
-    ...home.culture.cards.map((c) => c.photo),
-    ...home.biodiversity.stories.map((b) => b.photo),
-    ...home.archive.galleryStrip.map((g) => g.photo),
-    ...home.archive.documentaries.map((d) => d.photo),
-    ...photoList.map((p) => p.id),
-  ]).slice(0, PER_COLUMN * COLUMNS);
+  // Hero mosaic: the photos chosen in the admin (topped up from the library if there are too few), dealt into columns.
+  const pool = unique<string>([...home.hero.mosaicPhotos, ...photoList.map((p) => p.id)]).slice(0, PER_COLUMN * COLUMNS);
   const columns = Array.from({ length: COLUMNS }, (_, c) => pool.filter((_, i) => i % COLUMNS === c));
 
   const [lead, ...rest] = articles;
   const shortlist = rest.slice(0, 4);
-  const spotlight = home.biodiversity.spotlight;
+  const { hero, idea, numbers, route, stories, species, join } = home;
 
   const stats = [
-    { value: photoList.length, label: "Photographs in the archive" },
-    { value: articles.length, label: "Field stories recorded" },
-    { value: regions.length + 1, label: "Regions on the route" },
-    { value: 54, label: "Countries, one continent" },
+    { value: photoList.length, label: numbers.photographs },
+    { value: articles.length, label: numbers.stories },
+    { value: regions.length + 1, label: numbers.regions },
+    { value: numbers.countriesCount, label: numbers.countries },
   ];
 
   return (
-    <div className={`${s.landing} ${landingFonts}`}>
+    <div className={`${s.landing} ${landingFonts}`} data-landing>
       {/* ============ I. Cover ============ */}
       <section className={s.hero} aria-labelledby="hero-title">
         <div className={s.mosaic} aria-hidden="true">
@@ -63,17 +54,17 @@ export default async function Home() {
 
           <div className={s.heroMain}>
             <h1 id="hero-title" className={`${s.heroTitle} ${s.rise}`} style={{ "--d": "0.25s" } as CSSProperties}>
-              {home.intro.title}
+              {hero.title}
             </h1>
             <p className={`${s.heroDef} ${s.rise}`} style={{ "--d": "0.45s" } as CSSProperties}>
-              <span>{home.intro.pronunciation}</span>, {home.intro.meaning}
+              <span>{hero.pronunciation}</span>, {hero.meaning}
             </p>
             <div className={`${s.heroActions} ${s.rise}`} style={{ "--d": "0.6s" } as CSSProperties}>
               <a href="#dispatch" className={`${s.btn} ${s.btnSun}`}>
-                Begin the journey
+                {hero.beginButton}
               </a>
               <Link href="/explore" className={`${s.btn} ${s.btnGhost}`}>
-                Explore Africa
+                {hero.exploreButton}
               </Link>
             </div>
           </div>
@@ -88,13 +79,13 @@ export default async function Home() {
               Gae<span aria-hidden="true">.</span>
             </p>
             <p className={s.entryPron}>
-              {home.intro.pronunciation} <i>noun</i>
+              {hero.pronunciation} <i>noun</i>
             </p>
-            <p className={s.entryMeaning}>{home.intro.meaning}.</p>
+            <p className={s.entryMeaning}>{hero.meaning}.</p>
           </aside>
 
           <div className={s.ideaBody}>
-            {home.intro.paragraphs.map((text, i) =>
+            {idea.paragraphs.map((text, i) =>
               i === 0 ? (
                 <p key={i} className={s.statement} data-reveal>
                   {text}
@@ -106,10 +97,10 @@ export default async function Home() {
               ),
             )}
             <p className={s.welcome} data-reveal>
-              {home.intro.welcome} <mark>{home.intro.welcomeBold}</mark>
+              {idea.welcome} <mark>{idea.welcomeBold}</mark>
             </p>
             <Link href="/about" className={s.arrow} data-reveal>
-              Why we started
+              {idea.linkText}
             </Link>
           </div>
         </div>
@@ -131,10 +122,10 @@ export default async function Home() {
         <RouteLight className={`wrap ${s.routeGrid}`}>
           <div className={s.routeText}>
             <h2 className={s.h2} data-reveal>
-              {home.explore.titleFirstLine} <em>{home.explore.titleItalicWord}</em> {home.explore.titleRest}
+              {route.titleFirstLine} <em>{route.titleItalicWord}</em> {route.titleRest}
             </h2>
             <p className={s.body} data-reveal>
-              {home.explore.text}
+              {route.text}
             </p>
 
             <ol className={s.legs}>
@@ -144,7 +135,7 @@ export default async function Home() {
                   <span className={s.legBody}>
                     <span className={`${s.legStatus} ${s.legLive}`}>Underway</span>
                     <span className={s.legName}>Kenya</span>
-                    <span className={s.legText}>{home.explore.hand}</span>
+                    <span className={s.legText}>{route.homeLine}</span>
                   </span>
                 </Link>
               </li>
@@ -166,7 +157,7 @@ export default async function Home() {
           <figure className={s.mapFigure} data-reveal="fade">
             <RouteMap regions={regions} homeName="Kenya" />
             <figcaption className={s.caption}>
-              Our first journey begins in Kajiado and travels west. Arcs mark the journeys still to come. Borders: Natural Earth.
+              {route.mapCaption}
             </figcaption>
           </figure>
         </RouteLight>
@@ -178,11 +169,11 @@ export default async function Home() {
           <header className={s.secHead}>
             <div>
               <h2 className={s.h2} data-reveal>
-                Stories from the road
+                {stories.title}
               </h2>
             </div>
             <Link href="/stories" className={s.arrow}>
-              Every story
+              {stories.linkText}
             </Link>
           </header>
 
@@ -220,18 +211,18 @@ export default async function Home() {
 
           <figure className={s.quote} data-reveal>
             <blockquote>
-              <p>{home.myths.quote}</p>
+              <p>{stories.quote}</p>
             </blockquote>
-            <figcaption>{home.myths.title}</figcaption>
+            <figcaption>{stories.quoteCaption}</figcaption>
           </figure>
 
           <div className={s.themes}>
             <h3 className={s.themesTitle} data-reveal>
-              {home.culture.title}
+              {stories.themesTitle}
             </h3>
             <ul>
-              {home.culture.cards.map((c, i) => (
-                <li key={c.href} data-reveal>
+              {stories.themes.map((c, i) => (
+                <li key={`${i}-${c.title}`} data-reveal>
                   <Link href={c.href} className={s.theme}>
                     <span className={s.themeTitle}>{c.title}</span>
                     <span className={s.themeText}>{c.text}</span>
@@ -250,39 +241,39 @@ export default async function Home() {
       <section id="species" className={`${s.sec} ${s.guide}`}>
         <div className={`wrap ${s.guideGrid}`}>
           <figure className={s.specimen} data-reveal="clip">
-            <Photo id={spotlight.photo} className={s.specimenPhoto} sizes="(max-width: 900px) 100vw, 50vw" />
+            <Photo id={species.photo} className={s.specimenPhoto} sizes="(max-width: 900px) 100vw, 50vw" />
             <span className={s.corners} aria-hidden="true" />
           </figure>
 
           <div className={s.guideBody}>
             <p className={s.guideIntro} data-reveal>
-              {home.biodiversity.text}
+              {species.intro}
             </p>
 
             <div className={s.label} data-reveal>
-              <span className={s.labelHead}>{spotlight.kicker}</span>
-              <p className={s.labelName}>{spotlight.name}</p>
+              <span className={s.labelHead}>{species.cardHeading}</span>
+              <p className={s.labelName}>{species.name}</p>
               <dl>
                 <div>
                   <dt>Also called</dt>
-                  <dd>{spotlight.otherNames}</dd>
+                  <dd>{species.otherNames}</dd>
                 </div>
                 <div>
                   <dt>Field notes</dt>
-                  <dd>{spotlight.text}</dd>
+                  <dd>{species.notes}</dd>
                 </div>
               </dl>
-              <Link href={spotlight.href} className={s.arrow}>
-                Read the field notes
+              <Link href={species.href} className={s.arrow}>
+                {species.linkText}
               </Link>
             </div>
 
             <ul className={s.trails}>
-              {home.biodiversity.stories.map((b) => (
-                <li key={b.href} data-reveal>
+              {species.stories.map((b) => (
+                <li key={`${b.title}-${b.photo}`} data-reveal>
                   <Link href={b.href} className={s.trail}>
                     <Photo id={b.photo} decorative className={s.trailPhoto} sizes="200px" />
-                    <span>{b.kicker}</span>
+                    <span>{b.title}</span>
                   </Link>
                 </li>
               ))}
@@ -297,11 +288,11 @@ export default async function Home() {
           <header className={s.secHead}>
             <div>
               <h2 className={s.h2} data-reveal>
-                Photo of the week
+                {home.photoOfTheWeek.title}
               </h2>
             </div>
             <Link href="/photography" className={s.arrow}>
-              {home.archive.photographyTitle}
+              {home.photoOfTheWeek.linkText}
             </Link>
           </header>
 
@@ -317,7 +308,7 @@ export default async function Home() {
 
           <div className={s.film}>
             <ul>
-              {home.archive.galleryStrip.map((g, i) => (
+              {home.photoOfTheWeek.filmStrip.map((g, i) => (
                 <li key={i} data-reveal>
                   <Link href={g.href} aria-label={getPhoto(g.photo)?.alt ?? "Gallery"}>
                     <Photo id={g.photo} decorative className={s.frame} sizes="220px" />
@@ -334,40 +325,40 @@ export default async function Home() {
         <div className="wrap">
           <header className={s.joinHead}>
             <h2 className={s.joinTitle} data-reveal>
-              {home.support.title}
+              {join.title}
             </h2>
             <p className={s.joinText} data-reveal>
-              {home.support.text}
+              {join.text}
             </p>
           </header>
 
           <div className={s.joinGrid}>
             <div className={s.joinCol} data-reveal>
-              <h3>{home.involved.contributeTitle}</h3>
-              <p>{home.involved.contributeText}</p>
+              <h3>{join.contributeTitle}</h3>
+              <p>{join.contributeText}</p>
               <Link href="/contact?topic=work" className={`${s.btn} ${s.btnInk}`}>
-                {home.involved.contributeButton}
+                {join.contributeButton}
               </Link>
             </div>
 
             <div className={s.joinCol} data-reveal>
-              <h3>Fund a journey</h3>
-              <p>Every coffee or gift goes straight into the next trip: fuel, film and days in the field.</p>
+              <h3>{join.fundTitle}</h3>
+              <p>{join.fundText}</p>
               <div className={s.joinActions}>
                 <a href={links.buyMeACoffee} className={`${s.btn} ${s.btnInk}`}>
-                  {home.support.coffeeButton}
+                  {join.coffeeButton}
                 </a>
                 <Link href="/support#donate" className={`${s.btn} ${s.btnLine}`}>
-                  {home.support.donateButton}
+                  {join.donateButton}
                 </Link>
               </div>
             </div>
 
             <div className={s.joinCol} data-reveal>
-              <h3>{home.about.title}</h3>
-              <p>Founded by {founders.map((f) => f.name).join(" & ")}, in honour of our dad. {home.diaspora.text}</p>
+              <h3>{join.aboutTitle}</h3>
+              <p>{join.aboutText}</p>
               <Link href="/about" className={`${s.btn} ${s.btnLine}`}>
-                Meet the founders
+                {join.aboutButton}
               </Link>
             </div>
           </div>

@@ -1,170 +1,113 @@
 {
   "hero": {
-    "photo": "hillsideWater"
-  },
-  "intro": {
     "title": "A living archive of Africa.",
     "pronunciation": "Gae /[pronunciation]/",
     "meaning": "a broken piece of a pot, in [language]",
+    "beginButton": "Begin the journey",
+    "exploreButton": "Explore Africa",
+    "mosaicPhotos": [
+      "hillsideWater",
+      "vervet",
+      "grassHillside",
+      "coastVillage",
+      "sausageTree",
+      "muralWall",
+      "dugoutCanoes",
+      "kingfisher",
+      "mossForest",
+      "river",
+      "beachCrows",
+      "palmGrove"
+    ]
+  },
+  "idea": {
     "paragraphs": [
       "African knowledge is like a broken pot: fragmented, scattered, with pieces of our stories, languages and traditions slowly being lost. Gae is our way of gathering those pieces back together, so they are never lost again.",
       "We travel across Africa, starting in Kenya, to sit with elders, healers, rainmakers and artisans, to photograph communities and wildlife, and to keep records of artefacts and indigenous knowledge."
     ],
     "welcome": "Karibu Gae.",
-    "welcomeBold": "Karibu nyumbani."
+    "welcomeBold": "Karibu nyumbani.",
+    "linkText": "Why we started"
   },
-  "explore": {
-    "kicker": "EXPLORE AFRICA",
+  "numbers": {
+    "photographs": "Photographs in the archive",
+    "stories": "Field stories recorded",
+    "regions": "Regions on the route",
+    "countries": "Countries, one continent",
+    "countriesCount": 54
+  },
+  "route": {
     "titleFirstLine": "Africa,",
     "titleItalicWord": "piece",
     "titleRest": "by piece.",
-    "hand": "and we begin at home",
     "text": "Our first journey starts in Kajiado, near home, and then goes on to western Kenya, where our roots are.",
-    "backgroundPhoto": "grassHillside"
+    "homeLine": "and we begin at home",
+    "mapCaption": "Our first journey begins in Kajiado and travels west. Arcs mark the journeys still to come. Borders: Natural Earth."
   },
-  "regions": {
-    "title": "The rest of the pot",
-    "hand": "coming, one journey at a time"
-  },
-  "culture": {
-    "title": "Culture & Heritage",
-    "hand": "the stories, traditions and knowledge we keep",
-    "cards": [
+  "stories": {
+    "title": "Stories from the road",
+    "linkText": "Every story",
+    "quote": "“What the elders honoured, we were taught to fear.”",
+    "quoteCaption": "Myth, or meaning?",
+    "themesTitle": "Culture & Heritage",
+    "themes": [
       {
         "title": "Traditions & Ceremonies",
         "text": "Rites, gatherings and the meaning behind them.",
         "photo": "coastVillage",
-        "href": "/stories?theme=history-culture",
-        "bg": "#E8D3B8"
+        "href": "/stories?theme=history-culture"
       },
       {
         "title": "Elders, Healers & Rainmakers",
         "text": "Raw stories, in their own words.",
         "photo": "sausageTree",
-        "href": "/stories?theme=history-culture",
-        "bg": "#E2C2B2"
+        "href": "/stories?theme=history-culture"
       },
       {
         "title": "Folklore, Music & Food",
         "text": "What we sing, tell and eat together.",
         "photo": "muralWall",
-        "href": "/stories?theme=history-culture",
-        "bg": "#EBD9B4"
+        "href": "/stories?theme=history-culture"
       },
       {
         "title": "Languages, Crafts & Artisans",
         "text": "Words and skills passed down by hand.",
         "photo": "dugoutCanoes",
-        "href": "/stories?theme=history-culture",
-        "bg": "#D6DFC4"
+        "href": "/stories?theme=history-culture"
       }
     ]
   },
-  "myths": {
-    "kicker": "[CULTURE & HERITAGE · MYTHS OR MEANING?]",
-    "title": "Myth, or meaning?",
-    "text": "African beliefs about animals, plants and places that were feared, dismissed or misunderstood. We go back to the communities who hold them and ask what they really mean.",
-    "quote": "“What the elders honoured, we were taught to fear.”",
-    "cards": [
-      {
-        "title": "The owl",
-        "text": "A bad omen, or a messenger? What the elders say.",
-        "href": "/stories/the-owl-omen-or-messenger"
-      },
-      {
-        "title": "The rainmaker",
-        "text": "How communities read the sky and the seasons.",
-        "href": "/stories/what-rainmakers-read"
-      },
-      {
-        "title": "The hyena",
-        "text": "Feared in folklore, yet part of the balance of the land.",
-        "href": "/stories/hares-and-hyenas"
-      }
-    ]
-  },
-  "identity": {
-    "photo": "coastVillage",
-    "kicker": "CULTURE & HERITAGE · WHO ARE WE?",
-    "title": "Who are we when we tell our own story?",
-    "text": "Essays on African identity: names, language, faith, dress, memory, and what it means to be African today.",
-    "signature": "Naomi",
-    "linkText": "Read: [First essay title]",
-    "linkHref": "/history-culture/roots-identity"
-  },
-  "biodiversity": {
-    "title": "Biodiversity & Conservation",
-    "hand": "where people and nature meet",
-    "text": "In Africa, people and the land cannot be separated. Clans have animal totems, trees are sacred, and healers know plants most of us have never heard of. When an animal or a forest disappears, a piece of our culture goes with it.",
-    "spotlight": {
-      "kicker": "SPECIES SPOTLIGHT",
-      "name": "Vervet monkey",
-      "otherNames": "Chlorocebus pygerythrus · Tumbili (Swahili) · [Other local names]",
-      "text": "[Where it lives, why it matters, what threatens it, and what communities believe about it.]",
-      "photo": "vervet",
-      "href": "/stories/wildlife-of-kajiado"
-    },
+  "species": {
+    "intro": "In Africa, people and the land cannot be separated. Clans have animal totems, trees are sacred, and healers know plants most of us have never heard of. When an animal or a forest disappears, a piece of our culture goes with it.",
+    "cardHeading": "Species spotlight",
+    "name": "Vervet monkey",
+    "otherNames": "Chlorocebus pygerythrus · Tumbili (Swahili) · [Other local names]",
+    "notes": "[Where it lives, why it matters, what threatens it, and what communities believe about it.]",
+    "photo": "vervet",
+    "href": "/stories/wildlife-of-kajiado",
+    "linkText": "Read the field notes",
     "stories": [
       {
-        "kicker": "WILDLIFE",
-        "title": "[Story title]",
+        "title": "Wildlife",
         "photo": "kingfisher",
-        "href": "/stories?theme=animals-nature",
-        "bg": "#C9D6B8"
+        "href": "/stories?theme=animals-nature"
       },
       {
-        "kicker": "ECOSYSTEMS & SACRED SITES",
-        "title": "[Story title]",
+        "title": "Ecosystems & sacred sites",
         "photo": "mossForest",
-        "href": "/stories?theme=animals-nature",
-        "bg": "#D6DFC4"
+        "href": "/stories?theme=animals-nature"
       },
       {
-        "kicker": "CONSERVATION STORIES",
-        "title": "[Story title]",
+        "title": "Conservation stories",
         "photo": "river",
-        "href": "/stories?theme=sustainability",
-        "bg": "#BFD8C8"
+        "href": "/stories?theme=sustainability"
       }
     ]
   },
-  "diaspora": {
-    "title": "Black & African Diaspora",
-    "text": "For Black Americans, Caribbeans and Africans around the world finding their way home."
-  },
-  "archive": {
-    "title": "The Archive",
-    "hand": "everything we record, kept for the next generation",
-    "articlesTitle": "Articles & Essays",
-    "articles": [
-      {
-        "kicker": "FIELD NOTES · KAJIADO",
-        "title": "[Title of the first field story]",
-        "byline": "By [Name] | [X] mins",
-        "photo": "forestPath",
-        "href": "/stories/kajiado-first-trip",
-        "bg": "#D9D3C7"
-      },
-      {
-        "kicker": "INTERVIEW",
-        "title": "[Interview title]",
-        "byline": "By [Name] | [X] mins",
-        "photo": "boatman",
-        "href": "/stories?theme=history-culture",
-        "bg": "#E8D3B8"
-      },
-      {
-        "kicker": "ESSAY",
-        "title": "[Essay title]",
-        "byline": "By [Name] | [X] mins",
-        "photo": "lonePalm",
-        "href": "/stories?theme=history-culture",
-        "bg": "#E2C2B2"
-      }
-    ],
-    "photographyTitle": "Photography",
-    "photoOfTheWeekLabel": "PHOTO OF THE WEEK",
-    "galleryStrip": [
+  "photoOfTheWeek": {
+    "title": "Photo of the week",
+    "linkText": "Photography",
+    "filmStrip": [
       {
         "photo": "beachCrows",
         "href": "/photography/gallery/coast-and-lakes"
@@ -181,64 +124,20 @@
         "photo": "hillsideWater",
         "href": "/photography/gallery/wildlife-and-land"
       }
-    ],
-    "documentariesTitle": "Documentaries",
-    "documentariesLinkText": "WATCH ON YOUTUBE",
-    "documentaries": [
-      {
-        "title": "[Documentary title]",
-        "photo": "lakeRocks",
-        "href": "/stories"
-      },
-      {
-        "title": "[Documentary title]",
-        "photo": "palmFence",
-        "href": "/stories"
-      }
-    ],
-    "artefactsTitle": "Artefacts"
+    ]
   },
-  "involved": {
-    "title": "Get Involved",
-    "eventsTitle": "EVENTS WE HOST",
-    "events": [
-      {
-        "day": "[DD]",
-        "month": "[MON]",
-        "kicker": "[EVENT TYPE]",
-        "title": "[Event name]",
-        "meta": "[Place] · [Time]",
-        "buttonText": "REGISTER",
-        "href": "/contact?topic=event"
-      },
-      {
-        "day": "•",
-        "month": "ONGOING",
-        "kicker": "COMPETITIONS & CLUBS",
-        "title": "[Competition theme]",
-        "meta": "Online and in schools",
-        "buttonText": "JOIN",
-        "href": "/contact?topic=event"
-      }
-    ],
-    "contributeTitle": "Contribute to Gae",
-    "contributeText": "Photographers, writers, researchers and knowledge-holders: share a story or photograph with us.",
-    "contributeButton": "SUBMIT YOUR WORK"
-  },
-  "newsletter": {
-    "title": "STORIES FROM HOME, IN YOUR INBOX",
-    "text": "New stories, photographs and event invites from across Africa. Free, once a month.",
-    "button": "SIGN UP"
-  },
-  "about": {
-    "title": "About Gae",
-    "foundersTitle": "OUR FOUNDERS · IN HONOUR OF OUR DAD",
-    "ethicsTitle": "OUR ETHICS"
-  },
-  "support": {
+  "join": {
     "title": "Help us gather the pieces.",
     "text": "Every trip, interview and photograph is made possible by people like you.",
-    "coffeeButton": "BUY US A COFFEE",
-    "donateButton": "DONATE"
+    "contributeTitle": "Contribute to Gae",
+    "contributeText": "Photographers, writers, researchers and knowledge-holders: share a story or photograph with us.",
+    "contributeButton": "Submit your work",
+    "fundTitle": "Fund a journey",
+    "fundText": "Every coffee or gift goes straight into the next trip: fuel, film and days in the field.",
+    "coffeeButton": "Buy us a coffee",
+    "donateButton": "Donate",
+    "aboutTitle": "About Gae",
+    "aboutText": "Founded by Naomi & Jeff, in honour of our dad. For Black Americans, Caribbeans and Africans around the world finding their way home.",
+    "aboutButton": "Meet the founders"
   }
 }
