@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Caveat, Cormorant_Garamond, EB_Garamond, IBM_Plex_Mono } from "next/font/google";
+import { EB_Garamond } from "next/font/google";
+import { landingFonts } from "@/components/landing/fonts";
 import "./globals.css";
 
 // Self-hosted at build time: no request to Google from the visitor, no layout jump when fonts arrive.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--ff-cormorant",
-  display: "swap",
-});
+// Body text: EB Garamond. Headlines (Instrument Serif) and labels (Barlow Condensed) come from landing/fonts.
 const garamond = EB_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -17,11 +12,8 @@ const garamond = EB_Garamond({
   variable: "--ff-garamond",
   display: "swap",
 });
-const caveat = Caveat({ subsets: ["latin"], weight: ["500", "600"], variable: "--ff-caveat", display: "swap" });
-const archivo = Archivo({ subsets: ["latin"], weight: ["800"], variable: "--ff-archivo", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-mono", display: "swap" });
 
-const fontVars = [cormorant, garamond, caveat, archivo, mono].map((f) => f.variable).join(" ");
+const fontVars = `${garamond.variable} ${landingFonts}`;
 
 /**
  * Runs before first paint. Opts the page into scroll animation (which starts
@@ -37,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2f3b33",
+  themeColor: "#0b0b0b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

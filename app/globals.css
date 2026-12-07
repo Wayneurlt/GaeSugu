@@ -6,17 +6,18 @@
    ========================================================================= */
 
 :root {
-  /* The palette: five colours, nothing else. */
-  --ink: #1a1a17;
-  --bone: #f3eee4;
-  --sand: #e4d7c1;
-  --laterite: #9c3d27;
-  --olive: #3f4a33;
+  /* The palette: savanna night, bone, sand, savanna sun, red earth and acacia. */
+  --ink: #0b0b0b;
+  --bone: #ffffff;
+  --sand: #f2f2f0;
+  --gold: #e0a83a;
+  --laterite: #0b0b0b;
+  --olive: #0b0b0b;
 
-  /* Derived from the five, for text and rules only. */
-  --muted: #5e564b;
-  --line: rgb(26 26 23 / 0.14);
-  --line-light: rgb(243 238 228 / 0.18);
+  /* Derived, for text and rules only. */
+  --muted: #5f5f5f;
+  --line: rgb(11 11 11 / 0.14);
+  --line-light: rgb(255 255 255 / 0.16);
 
   /* Aliases: older names map onto the palette. */
   --night: var(--ink);
@@ -34,17 +35,17 @@
   --ochre: var(--laterite);
   --maroon: var(--laterite);
   --savanna: var(--sand);
-  --sunlit: var(--sand);
-  --gold: var(--sand);
+  --sunlit: var(--gold);
   --brown: var(--muted);
-  --sun: var(--laterite);
+  --sun: var(--gold);
 
-  /* Type families, self-hosted by next/font (see app/layout.tsx) */
-  --font-display: var(--ff-cormorant), "Cormorant Garamond";
+  /* Type families, self-hosted by next/font (see app/layout.tsx and components/landing/fonts.ts).
+     Display: Instrument Serif. Labels: Barlow Condensed. Body: EB Garamond. */
+  --font-display: var(--ff-landing-display), "Instrument Serif", Georgia;
   --font-body: var(--ff-garamond), "EB Garamond";
-  --font-hand: var(--ff-caveat), "Caveat";
-  --font-logo: var(--ff-archivo), "Archivo";
-  --font-mono: var(--ff-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hand: var(--font-display);
+  --font-logo: var(--font-display);
+  --font-mono: var(--ff-landing-cond), "Barlow Condensed", "Arial Narrow", sans-serif;
 
   /* Fluid type scale: min at 360px wide, max at 1440px */
   --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
@@ -263,7 +264,7 @@ textarea {
 .ground-lake,
 .ground-laterite {
   color: var(--bone);
-  --muted: rgb(243 238 228 / 0.7);
+  --muted: rgb(255 255 255 / 0.7);
   --line: var(--line-light);
 }
 .ground-night { background: var(--ink); }
@@ -856,7 +857,7 @@ html.js-motion .hscroll.is-pinned {
   background: var(--bone);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 24px 40px -32px rgb(26 26 23 / 0.5);
+  box-shadow: 0 24px 40px -32px rgb(11 11 11 / 0.5);
   animation: panel-in 320ms var(--ease-settle);
 }
 @keyframes panel-in {
@@ -936,7 +937,7 @@ html.js-motion .hscroll.is-pinned {
   background: var(--ink);
   color: var(--bone);
   --line: var(--line-light);
-  --muted: rgb(243 238 228 / 0.6);
+  --muted: rgb(255 255 255 / 0.6);
   animation: menu-in 420ms var(--ease-settle);
 }
 @keyframes menu-in {
@@ -1131,7 +1132,7 @@ html.js-motion .hscroll.is-pinned {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(26 26 23 / 0.85), rgb(26 26 23 / 0.2) 55%, rgb(26 26 23 / 0.05));
+  background: linear-gradient(to top, rgb(11 11 11 / 0.85), rgb(11 11 11 / 0.2) 55%, rgb(11 11 11 / 0.05));
 }
 .plate__body {
   width: 100%;
@@ -1153,7 +1154,7 @@ html.js-motion .hscroll.is-pinned {
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   background: var(--bone);
   color: var(--ink);
-  --muted: #5e564b;
+  --muted: #666666;
 }
 .specimen__photo {
   min-height: 420px;
@@ -1218,7 +1219,7 @@ html.js-motion .hscroll.is-pinned {
   align-items: stretch;
   background: var(--bone);
   color: var(--ink);
-  --muted: #5e564b;
+  --muted: #666666;
 }
 
 .ticket__date {
@@ -1317,7 +1318,7 @@ html.js-motion .hscroll.is-pinned {
 }
 .route__stop.is-current .route__dot {
   background: var(--laterite);
-  box-shadow: 0 0 0 6px rgb(156 61 39 / 0.2);
+  box-shadow: 0 0 0 6px rgb(224 168 58 / 0.2);
 }
 @media (max-width: 860px) {
   .route {
@@ -1543,7 +1544,7 @@ html.js-motion .hscroll.is-pinned {
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgb(26 26 23 / 0.25);
+  background: rgb(11 11 11 / 0.25);
   transition: background-color var(--dur-quick);
 }
 .play span {
@@ -1602,7 +1603,7 @@ a:hover .play span {
   gap: 0.45em;
 }
 .footer__cols a {
-  color: rgb(243 238 228 / 0.8);
+  color: rgb(255 255 255 / 0.8);
 }
 .footer__cols a:hover {
   color: var(--sunlit);
@@ -1674,4 +1675,518 @@ a:hover .play span {
 /* Gallery placeholders without a photo still need a shape. */
 .gallery__item > div.shard:empty {
   aspect-ratio: 4 / 5;
+}
+
+/* =========================================================================
+   FIELD JOURNAL — the house style for every page.
+   Instrument Serif headlines, Barlow Condensed labels, EB Garamond text.
+   Savanna night, bone, sand, savanna sun, red earth and acacia.
+   These rules refine the components above; they come last on purpose.
+   ========================================================================= */
+
+/* Instrument Serif has one weight: never let the browser fake a bold. */
+html {
+  font-synthesis-weight: none;
+}
+body {
+  background: var(--bone);
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+
+/* ---------- Type ---------- */
+.t-display-xl,
+.t-display,
+.t-h2,
+.t-h3,
+.t-title,
+.card__title,
+.page-hero__title,
+.article-title,
+.founder__name,
+.ticket__day,
+.prose h2,
+.menu__toggle,
+.nav-panel__story {
+  font-weight: 400;
+}
+.t-display-xl {
+  font-size: clamp(3rem, 1.6rem + 6vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+.t-display {
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+.t-h2 {
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.t-h3 {
+  font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+  line-height: 1.12;
+}
+.t-hand {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.3;
+}
+.t-mono,
+.field-data {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+}
+:is(.ground-night, .ground-forest, .ground-lake, .ground-laterite) :is(.t-display-xl, .t-display, .t-h2) em {
+  color: var(--gold);
+}
+
+/* Catalogue label: a sun-gold rule, then condensed capitals. */
+.acc {
+  gap: 0.75em;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  flex-wrap: wrap;
+}
+.acc::before {
+  width: 1.6rem;
+  height: 3px;
+  background: var(--gold);
+  flex: none;
+}
+.acc b {
+  font-weight: 700;
+}
+
+/* Section head: a heavy rule under the title, like a magazine department. */
+.sec-head {
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: var(--space-m);
+}
+:is(.ground-night, .ground-forest, .ground-lake, .ground-laterite) .sec-head {
+  border-bottom-color: var(--bone);
+}
+.sec-head__num {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--laterite);
+}
+:is(.ground-night, .ground-forest, .ground-lake, .ground-laterite) .sec-head__num {
+  color: var(--gold);
+}
+
+/* ---------- Grounds ---------- */
+.ground-sand,
+.ground-blush,
+.ground-sky {
+  background: var(--sand);
+}
+.ground-forest,
+.ground-lake {
+  background: var(--olive);
+}
+.ground-laterite {
+  background: var(--laterite);
+}
+.contours::before {
+  display: none;
+}
+
+/* ---------- Links & buttons ---------- */
+.link-arrow {
+  gap: 0.6em;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.18em;
+  border-bottom: 1.5px solid currentColor;
+  min-height: 40px;
+  align-self: flex-start;
+}
+.link-arrow::after {
+  content: "→";
+  width: auto;
+  height: auto;
+  background: none;
+  font-family: var(--font-body), serif;
+  letter-spacing: 0;
+  transition: transform var(--dur-quick) var(--ease-settle);
+}
+.link-arrow:hover::after {
+  width: auto;
+  transform: translateX(6px);
+}
+.btn {
+  min-height: 50px;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  border-width: 1.5px;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn--solid {
+  background: var(--ink);
+  color: var(--bone);
+}
+.btn--solid:hover {
+  background: var(--laterite);
+}
+.btn--sun {
+  background: var(--gold);
+  color: var(--ink);
+}
+.btn--light:hover {
+  background: var(--gold);
+}
+
+/* ---------- Page hero: night, gold label, a mud-cloth seam at the foot ---------- */
+.page-hero {
+  --hero-bg: var(--ink);
+  color: var(--bone);
+  --muted: rgb(255 255 255 / 0.7);
+  --line: var(--line-light);
+  padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  background:
+    radial-gradient(ellipse 70% 90% at 85% 110%, rgb(224 168 58 / 0.35), transparent 60%),
+    var(--ink);
+}
+.page-hero::after,
+.seam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  opacity: 0.55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%23e0a83a'%3E%3Cpath d='M0 2.5H36M0 23.5H36'/%3E%3Cpath d='M9 7l5.5 6L9 19l-5.5-6z' stroke-width='1.2'/%3E%3C/g%3E%3Cg fill='%23e0a83a'%3E%3Ccircle cx='9' cy='13' r='1.3'/%3E%3Ccircle cx='27' cy='8.5' r='1.4'/%3E%3Ccircle cx='27' cy='17.5' r='1.4'/%3E%3Ccircle cx='22.5' cy='13' r='1.4'/%3E%3Ccircle cx='31.5' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E") repeat-x;
+}
+.seam {
+  position: relative;
+  padding-bottom: calc(var(--space-2xl) + 26px);
+}
+.page-hero .acc b {
+  color: var(--gold);
+}
+.page-hero__title {
+  font-size: clamp(3rem, 1.4rem + 7vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.page-hero__aside {
+  border-left: 2px solid var(--gold);
+  gap: var(--space-s);
+}
+.page-hero__aside .t-hand {
+  color: var(--gold);
+}
+.page-hero .t-lead {
+  color: rgb(255 255 255 / 0.82);
+}
+.crumbs {
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+}
+:is(.page-hero, .ground-night, .ground-forest, .ground-lake, .ground-laterite) .crumbs a:hover,
+:is(.page-hero, .ground-night, .ground-forest, .ground-lake, .ground-laterite) .crumbs [aria-current] {
+  color: var(--gold);
+}
+@media (max-width: 860px) {
+  .page-hero__aside {
+    padding-left: var(--space-s);
+    border-left: 2px solid var(--gold);
+  }
+}
+
+/* ---------- Cards ---------- */
+.card__photo {
+  background: var(--sand);
+}
+.card__meta {
+  font-weight: 600;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  border-top: 0;
+  padding-top: var(--space-2xs);
+}
+.card__meta b {
+  font-weight: 700;
+}
+.card__title {
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+}
+.card__byline {
+  font-weight: 600;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+}
+.card .shard img,
+.card__photo img {
+  transition: transform 1.2s var(--ease-settle);
+}
+a.card:hover .card__photo img {
+  transform: scale(1.05);
+}
+.tag {
+  border-top-width: 3px;
+}
+.tag .t-mono {
+  font-size: 0.76rem;
+}
+:is(.ground-night, .ground-forest, .ground-lake, .ground-laterite) .tag .t-mono {
+  color: var(--gold);
+}
+
+/* ---------- Index list ---------- */
+.index-list__num {
+  font-family: var(--font-display), serif;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* ---------- Filters ---------- */
+.filters a {
+  min-height: 42px;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+}
+.filters a[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--gold);
+}
+
+/* Long rows of filter chips scroll sideways on phones instead of piling up. */
+@media (max-width: 600px) {
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filters a {
+    flex: none;
+  }
+}
+
+/* ---------- Tickets, route, founders ---------- */
+.ticket__date {
+  color: var(--laterite);
+}
+.ticket__day {
+  font-size: clamp(2.2rem, 1.8rem + 1.6vw, 3.2rem);
+}
+.ticket__month {
+  font-weight: 700;
+}
+.route__line {
+  background: repeating-linear-gradient(90deg, var(--laterite) 0 6px, transparent 6px 14px);
+}
+.route__stop.is-current .route__dot {
+  background: var(--gold);
+  border-color: var(--laterite);
+  box-shadow: 0 0 0 6px rgb(224 168 58 / 0.25);
+}
+.founder__name {
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Article ---------- */
+.article-title {
+  font-size: clamp(2.8rem, 1.6rem + 5vw, 6.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.prose {
+  font-size: clamp(1.12rem, 1.02rem + 0.4vw, 1.3rem);
+}
+.prose h2 {
+  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem);
+}
+.prose blockquote {
+  border-left: 3px solid var(--gold);
+  color: var(--laterite);
+}
+
+/* ---------- Forms ---------- */
+.field {
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+}
+.field :is(input, select, textarea):focus {
+  border-bottom-color: var(--gold);
+}
+.inline-form input {
+  border-radius: 0;
+  border-width: 1.5px;
+  min-height: 52px;
+}
+.inline-form input:focus {
+  border-color: var(--gold);
+}
+.search-inline:focus-within {
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Plate & specimen (photo of the week, species) ---------- */
+.plate::after {
+  background: linear-gradient(to top, rgb(11 11 11 / 0.9), rgb(11 11 11 / 0.25) 55%, rgb(11 11 11 / 0.05));
+}
+.specimen dt {
+  font-weight: 700;
+  color: var(--laterite);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  :root {
+    --space-xl: 2.5rem;
+  }
+  .sec {
+    padding-block: clamp(3.5rem, 10vw, 5rem);
+  }
+  .split-2 {
+    gap: var(--space-l);
+  }
+  .grid {
+    --grid-gap: var(--space-l) var(--space-m);
+  }
+  .grid > :only-child {
+    max-width: none;
+  }
+  .sec-head {
+    margin-bottom: var(--space-l);
+  }
+  .inline-form .btn {
+    flex: 1 1 100%;
+  }
+  .row > .btn {
+    flex: 1 1 auto;
+  }
+  .ticket__body {
+    padding: var(--space-s) var(--space-m);
+  }
+  .ticket__date {
+    padding: var(--space-s);
+  }
+  .specimen dl {
+    grid-template-columns: 1fr;
+  }
+  .prose > p:first-child::first-letter {
+    font-size: 3.6em;
+  }
+  .gallery {
+    columns: 1;
+  }
+  .article-lead {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Wide main column with a narrow aside; stacks on phones and tablets. */
+.split-7-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .split-7-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* An offer card (support page): roomy on desktop, compact on phones. */
+.tag.offer {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid currentColor;
+}
+.tag.offer .t-display {
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem);
+}
+
+/* ---------- Stories: theme filters and search ---------- */
+.stories-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-bottom: var(--space-m);
+  border-bottom: 1px solid var(--line);
+}
+.stories-tools .filters {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.stories-search {
+  flex: 0 1 340px;
+  display: flex;
+  border-bottom: 2px solid var(--ink);
+}
+.stories-search:focus-within {
+  border-color: var(--laterite);
+}
+.stories-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 1.05rem;
+}
+.stories-search input:focus {
+  outline: none;
+}
+.stories-search button {
+  background: none;
+  border: 0;
+  padding-left: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .stories-search {
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- No catalogue labels: no dashes before labels, no number column in section heads ---------- */
+.acc::before {
+  content: none;
+}
+.sec-head {
+  grid-template-columns: minmax(0, 1fr);
 }
