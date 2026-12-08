@@ -141,9 +141,20 @@
     "title": "Africa, piece by piece.",
     "hand": "and we begin at home",
     "intro": "Our first journey starts in Kajiado, near home, and then goes on to western Kenya, where our roots are.",
+    "heroPhotos": [
+      "riftView",
+      "longonot",
+      "grassHillside",
+      "lonePalm",
+      "river",
+      "clearLake"
+    ],
     "eastAfricaTitle": "East Africa · where we begin",
     "regionsTitle": "The rest of the pot",
-    "regionsHand": "coming, one journey at a time"
+    "regionsHand": "coming, one journey at a time",
+    "ctaTitle": "Know a community we should visit?",
+    "ctaText": "Tell us about the elders, healers, artisans and places near you. The next piece of the pot might be in your village.",
+    "ctaButton": "Tell us"
   },
   "artefacts": {
     "title": "Artefacts",
