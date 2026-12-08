@@ -16,7 +16,12 @@
   "articles": {
     "title": "Articles",
     "hand": "field notes from the road",
-    "intro": "Field notes, interviews and essays from each county we visit, about the land and the people who live with it."
+    "intro": "Field notes, interviews and essays from each county we visit, about the land and the people who live with it.",
+    "heroPhotos": [
+      "forestPath",
+      "vervet",
+      "sausageTree"
+    ]
   },
   "archive": {
     "title": "The Archive",
@@ -95,6 +100,11 @@
     "title": "Help us keep the record.",
     "hand": "every piece counts",
     "intro": "Every trip, interview and photograph is made possible by people like you.",
+    "heroPhotos": [
+      "longonot",
+      "kingfisher",
+      "riftView"
+    ],
     "coffeeTitle": "Buy us a coffee",
     "coffeeText": "A small thank-you that keeps us going on the road.",
     "donateTitle": "Donate",
@@ -181,7 +191,12 @@
   "contact": {
     "title": "Contact",
     "hand": "karibu, say hello",
-    "intro": "Share a story, suggest a place we should visit, invite us to an event, or ask about working together."
+    "intro": "Share a story, suggest a place we should visit, invite us to an event, or ask about working together.",
+    "heroPhotos": [
+      "muralWall",
+      "coastVillage",
+      "boatman"
+    ]
   },
   "newsletter": {
     "title": "Newsletter",

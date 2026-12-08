@@ -16,6 +16,7 @@ export default async function SupportPage() {
         title={pages.support.title}
         hand={pages.support.hand}
         intro={pages.support.intro}
+        photos={pages.support.heroPhotos}
       />
       <section className="sec ground-laterite">
         <div className="wrap split-2" style={{ alignItems: "stretch" }}>

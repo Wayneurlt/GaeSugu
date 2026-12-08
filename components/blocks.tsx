@@ -19,6 +19,8 @@ export function PageHero({
   intro,
   hand,
   num,
+  badge,
+  photos,
 }: {
   eyebrow?: string;
   title: string;
@@ -26,30 +28,59 @@ export function PageHero({
   hand?: string;
   /** Catalogue number shown in the label. */
   num?: number;
+  /** A small label above the title, such as "Coming soon". */
+  badge?: string;
+  /** Up to three photos, shown as a staggered strip beside the title. */
+  photos?: string[];
 }) {
+  const strip = (photos ?? []).filter(Boolean).slice(0, 3);
+  const aside = (hand || intro) && (
+    <div className="page-hero__aside">
+      {hand && (
+        <span className="t-hand" data-reveal>
+          {hand}
+        </span>
+      )}
+      {intro && (
+        <p className="t-lead" data-reveal>
+          {intro}
+        </p>
+      )}
+    </div>
+  );
+
+  if (strip.length > 0) {
+    return (
+      <section className="page-hero page-hero--photos">
+        <div className="wrap page-hero__split">
+          <div className="page-hero__text">
+            {badge && <span className="badge">{badge}</span>}
+            <h1 className="page-hero__title" data-split>
+              {title}
+            </h1>
+            {aside}
+          </div>
+          <div className="page-hero__strip" aria-hidden="true">
+            {strip.map((id, i) => (
+              <Photo key={`${i}-${id}`} id={id} className="page-hero__photo" sizes="(max-width: 860px) 60vw, 30vw" priority={i === 0} decorative />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="page-hero">
       <div className="wrap">
         <div className="page-hero__grid">
           <div className="stack">
+            {badge && <span className="badge">{badge}</span>}
             <h1 className="page-hero__title" data-split>
               {title}
             </h1>
           </div>
-          {(hand || intro) && (
-            <div className="page-hero__aside">
-              {hand && (
-                <span className="t-hand" data-reveal>
-                  {hand}
-                </span>
-              )}
-              {intro && (
-                <p className="t-lead" data-reveal>
-                  {intro}
-                </p>
-              )}
-            </div>
-          )}
+          {aside}
         </div>
       </div>
     </section>

@@ -20,6 +20,8 @@ export type Category = {
   intro: string;
   color: string;
   topics: Topic[];
+  /** Photos beside the page title (only some sections have them). */
+  heroPhotos?: string[];
 };
 
 
@@ -85,6 +87,8 @@ export type Program = {
   slug: string;
   title: string;
   summary: string;
+  /** Up to three photos beside the title on the program's page. */
+  heroPhotos?: string[];
   /** Shown as a badge, e.g. "Coming soon". Leave empty for none. */
   status: string;
   button: string;

@@ -2350,3 +2350,81 @@ a.card:hover .card__photo img {
     --header-h: 72px;
   }
 }
+
+/* =========================================================================
+   Inner pages: page headers with a photo strip, calmer forms
+   ========================================================================= */
+.page-hero--photos {
+  padding-bottom: 0;
+}
+.page-hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: stretch;
+  min-height: clamp(26rem, 58svh, 40rem);
+}
+.page-hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-m);
+  padding-block: clamp(1rem, 2vw, 2rem) clamp(3rem, 2rem + 3vw, 5rem);
+}
+.page-hero--photos .page-hero__aside {
+  max-width: 44ch;
+}
+/* A mosaic down the right side: one tall photo and two stacked, running to the foot of the header. */
+.page-hero__strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.4rem, 0.25rem + 0.5vw, 0.75rem);
+}
+.page-hero__photo {
+  min-height: 0;
+  background: var(--green-deep);
+}
+.page-hero__photo:first-child,
+.page-hero__photo:nth-child(2):last-child {
+  grid-row: 1 / -1;
+}
+.page-hero__photo:only-child {
+  grid-column: 1 / -1;
+}
+.page-hero--photos .badge {
+  margin-bottom: calc(var(--space-xs) * -1);
+}
+@media (max-width: 860px) {
+  .page-hero__split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    min-height: 0;
+  }
+  .page-hero__text {
+    padding-block: 0;
+  }
+  .page-hero__strip {
+    height: clamp(14rem, 60vw, 22rem);
+    margin-inline: calc(var(--gutter, 1.25rem) * -1);
+  }
+}
+
+/* Program page: the overview starts level with the form and reads as a lead. */
+.program-overview > :first-child {
+  margin-top: 0;
+}
+.program-overview p {
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+  line-height: 1.6;
+}
+
+/* Form fields: plain text in the boxes, the same size for every field. */
+.field :is(input, select, textarea) {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+.field select {
+  cursor: pointer;
+}

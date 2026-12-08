@@ -18,6 +18,7 @@ export default async function PhotographyPage() {
         title={category.label}
         hand={category.tagline}
         intro={category.intro}
+        photos={category.heroPhotos}
       />
       <PhotoOfTheWeek />
       <section className="sec ground-paper">

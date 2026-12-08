@@ -42,6 +42,7 @@ export default async function StoriesPage({ searchParams }: Props) {
         title={theme ? theme.label : "Stories"}
         hand={theme ? theme.tagline : pages.articles.hand}
         intro={theme ? theme.intro : pages.articles.intro}
+        photos={pages.articles.heroPhotos}
       />
       <section className="sec ground-paper">
         <div className="wrap stack stack--xl">

@@ -12,7 +12,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const { topic } = await searchParams;
   return (
     <>
-      <PageHero eyebrow="Say hello" title={pages.contact.title} hand={pages.contact.hand} intro={pages.contact.intro} />
+      <PageHero eyebrow="Say hello" title={pages.contact.title} hand={pages.contact.hand} intro={pages.contact.intro} photos={pages.contact.heroPhotos} />
       <section className="sec ground-paper">
         <div className="wrap split-7-4">
           <div data-reveal>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import InterestForm from "@/components/InterestForm";
-import { Prose } from "@/components/blocks";
+import { PageHero, Prose } from "@/components/blocks";
 import { COUNTIES, OUTSIDE_KENYA } from "@/lib/counties";
 import { getSite } from "@/lib/site";
 
@@ -27,23 +27,7 @@ export default async function ProgramPage({ params }: Props) {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="wrap">
-          <div className="page-hero__grid">
-            <div className="stack">
-              {program.status && <span className="badge">{program.status}</span>}
-              <h1 className="page-hero__title" data-split>
-                {program.title}
-              </h1>
-            </div>
-            <div className="page-hero__aside">
-              <p className="t-lead" data-reveal>
-                {program.summary}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero badge={program.status || undefined} title={program.title} intro={program.summary} photos={program.heroPhotos} />
 
       <section className="sec ground-paper">
         <div className="wrap split-7-4 program-detail">

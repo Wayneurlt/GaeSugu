@@ -15,7 +15,7 @@ export default async function ProgramsPage() {
   const { programs, programsPage } = await getSite();
   return (
     <>
-      <PageHero title={programsPage.title} intro={programsPage.intro} />
+      <PageHero title={programsPage.title} intro={programsPage.intro} photos={programsPage.heroPhotos} />
       <section className="sec ground-paper">
         <div className="wrap">
           <ol className="programs">

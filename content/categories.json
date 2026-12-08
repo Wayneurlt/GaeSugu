@@ -204,6 +204,11 @@
       "label": "Photography",
       "tagline": "through our lens",
       "intro": "Communities, wildlife, ceremonies and landscapes, photographed on the road.",
+      "heroPhotos": [
+        "egret",
+        "palmGrove",
+        "dugoutCanoes"
+      ],
       "color": "#C9DCE3",
       "topics": [
         {

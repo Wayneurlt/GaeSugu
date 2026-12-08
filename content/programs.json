@@ -1,13 +1,23 @@
 {
   "page": {
     "title": "Programs",
-    "intro": "Ways for children, young people and schools to explore Africa with us: its places, people, languages and wildlife."
+    "intro": "Ways for children, young people and schools to explore Africa with us: its places, people, languages and wildlife.",
+    "heroPhotos": [
+      "grassHillside",
+      "clearLake",
+      "lonePalm"
+    ]
   },
   "programs": [
     {
       "slug": "young-african-explorers",
       "title": "Young African Explorers",
       "summary": "An African exploration and experiences platform for curious children and young people.",
+      "heroPhotos": [
+        "hillsideWater",
+        "vervet",
+        "riftView"
+      ],
       "status": "Coming soon",
       "button": "Register interest",
       "overview": "[Overview of Young African Explorers: what it is, who it is for, and what children and young people will do. Text to come.]",
