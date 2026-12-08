@@ -15,8 +15,9 @@
   --l-sun: #ea580c;
   --l-sun-deep: #c2410c;
   --l-green: #303b33;
-  --l-earth: #0b0b0b;
-  --l-earth-deep: #0b0b0b;
+  --l-green-deep: #222b25;
+  --l-earth: #303b33;
+  --l-earth-deep: #222b25;
   --l-acacia: #0b0b0b;
   --l-acacia-2: #171717;
   --l-muted: #5f5f5f;
@@ -203,7 +204,7 @@
   height: 100svh;
   min-height: 640px;
   max-height: 1100px;
-  background: var(--l-night);
+  background: var(--l-green-deep);
   color: var(--l-bone);
   overflow: hidden;
   isolation: isolate;
@@ -715,7 +716,7 @@
    Dark sections (stories, photo of the week)
    ========================================================================= */
 .dark {
-  background: var(--l-night);
+  background: var(--l-green);
   color: var(--l-bone);
 }
 .dark .body,
@@ -833,9 +834,9 @@
   padding: 0 0.1em;
 }
 
-/* The tally: a black band of big yellow numbers. */
+/* The tally: a deep green band of big orange numbers. */
 .tally {
-  background: var(--l-night);
+  background: var(--l-green-deep);
   color: var(--l-bone);
   padding-block: clamp(3rem, 2rem + 3vw, 5rem);
 }
@@ -950,7 +951,7 @@
   left: 0;
   top: 0;
   padding: 0.4rem 0.6rem;
-  background: var(--l-night);
+  background: var(--l-green-deep);
   color: var(--l-sun);
   font-family: var(--l-cond);
   font-weight: 700;
@@ -1118,7 +1119,7 @@
   right: clamp(0.8rem, 1.5vw, 1.25rem);
   bottom: clamp(0.8rem, 1.5vw, 1.25rem);
   padding: 0.55rem 0.8rem;
-  background: var(--l-night);
+  background: var(--l-green-deep);
   color: var(--l-bone);
   font-family: var(--l-cond);
   font-weight: 600;
@@ -1300,7 +1301,7 @@
    VII. Join: the deep green section
    ========================================================================= */
 .join {
-  background: var(--l-green);
+  background: var(--l-green-deep);
   color: var(--l-bone);
 }
 .joinHead {
