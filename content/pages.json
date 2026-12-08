@@ -29,7 +29,10 @@
       "forestPath",
       "vervet",
       "sausageTree"
-    ]
+    ],
+    "ctaTitle": "Have a story we should tell?",
+    "ctaText": "A belief, a ceremony, a craft or a person the world should hear about. Send it to us and we will tell it with care, in their own words.",
+    "ctaButton": "Share a story"
   },
   "archive": {
     "title": "The Archive",
