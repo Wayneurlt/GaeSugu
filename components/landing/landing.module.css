@@ -1238,7 +1238,7 @@
 /* A strip of film: sprocket holes above and below each frame. */
 .film {
   margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
-  background: #161616;
+  background: #1a221d;
   padding: 26px 12px;
   position: relative;
   overflow-x: auto;
@@ -1569,4 +1569,67 @@
 /* Keep the cover's text clear of the header that floats over it. */
 .heroInner {
   padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 2vw, 3rem));
+}
+
+/* =========================================================================
+   Page covers: the home cover, shorter, for the other pages
+   ========================================================================= */
+.heroPage {
+  height: clamp(560px, 78svh, 860px);
+  min-height: 0;
+  max-height: none;
+}
+.pageGrid {
+  align-self: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.5rem, 1rem + 3vw, 4.5rem);
+}
+.pageMain {
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.8rem, 0.5rem + 1vw, 1.4rem);
+}
+.pageTitle {
+  font-family: var(--l-display);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 1.4rem + 6.6vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+.pageAside {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40ch;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--l-sun);
+  margin-bottom: 0.6rem;
+}
+.pageHand {
+  font-family: var(--l-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.55rem);
+  line-height: 1.2;
+  color: var(--l-sun);
+}
+.pageIntro {
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.86);
+}
+@media (max-width: 900px) {
+  .heroPage {
+    height: clamp(580px, 82svh, 760px);
+  }
+  .pageGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Page covers hold their photos still; only the home page drifts. */
+.still .track {
+  animation: none;
 }

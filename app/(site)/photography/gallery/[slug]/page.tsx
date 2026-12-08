@@ -34,6 +34,7 @@ export default async function GalleryPage({ params }: Props) {
         eyebrow={gallery.kind === "photo-essay" ? "Photo essay" : "Gallery"}
         title={gallery.title}
         intro={`${gallery.county}. [A short introduction: where these photos were taken, and who is in them.]`}
+        photos={gallery.photos}
       />
       <section className="sec ground-paper">
         <div className="wrap stack stack--xl">
