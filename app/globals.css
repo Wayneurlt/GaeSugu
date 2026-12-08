@@ -2428,3 +2428,42 @@ a.card:hover .card__photo img {
 .field select {
   cursor: pointer;
 }
+
+/* One story on its own: a wide feature instead of a lone card. */
+.grid--feature {
+  grid-template-columns: minmax(0, 1fr);
+}
+.grid--feature > :only-child {
+  max-width: none;
+}
+@media (min-width: 861px) {
+  .grid--feature .card {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+    row-gap: var(--space-xs);
+  }
+  .grid--feature .card__photo {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+  .grid--feature .card > :not(.card__photo) {
+    grid-column: 2;
+  }
+  .grid--feature .card__meta {
+    grid-row: 2;
+  }
+  .grid--feature .card__title {
+    grid-row: 3;
+    font-size: clamp(2rem, 1.4rem + 1.8vw, 3.2rem);
+  }
+  .grid--feature .card__text {
+    grid-row: 4;
+    font-size: 1.15rem;
+  }
+  .grid--feature .card__byline {
+    grid-row: 5;
+  }
+}

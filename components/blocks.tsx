@@ -160,8 +160,9 @@ export function ArticleGrid({ items, empty }: { items: Article[]; empty?: string
       </div>
     );
   }
+  // A single story gets the full width: photo on one side, words on the other.
   return (
-    <div className="grid">
+    <div className={items.length === 1 ? "grid grid--feature" : "grid"}>
       {items.map((a, i) => (
         <ArticleCard key={a.slug} article={a} index={i} />
       ))}
