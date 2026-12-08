@@ -10,7 +10,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 // ---------- Footer ----------
 
-/** The site footer lives in its own file; re-exported here so existing imports keep working. */
+/** The site footer lives in its own file, re-exported here so existing imports keep working. */
 export { default as Footer } from "./SiteFooter";
 
 // ---------- Headings ----------
