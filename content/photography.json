@@ -102,5 +102,10 @@
     "longonot",
     "palmFence",
     "hillsideWater"
-  ]
+  ],
+  "contribute": {
+    "title": "Share your photographs.",
+    "text": "Photographed a ceremony, a landscape or an animal we should know about? Send it to us. You keep the credit, and every photo carries your name.",
+    "button": "Send us your photos"
+  }
 }

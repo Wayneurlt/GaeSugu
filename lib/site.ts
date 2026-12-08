@@ -120,6 +120,7 @@ function buildSite(c: Content) {
     galleries: c.photography.galleries as Gallery[],
     photoOfTheWeek: c.photography.photoOfTheWeek as { title: string; text: string; county: string; photo: PhotoId },
     pastWeeks: c.photography.pastWeeks as PhotoId[],
+    photographyContribute: c.photography.contribute,
 
     events: c.events.events as GaeEvent[],
 

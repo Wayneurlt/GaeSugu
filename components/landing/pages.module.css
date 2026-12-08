@@ -1,0 +1,277 @@
+/* Photography and Programs: built in the home page's field-journal style.
+   Colours and fonts come from the --l-* variables set on .landing. */
+
+.fill {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--l-paper);
+}
+.fill img {
+  transition: transform 1.2s var(--l-ease);
+}
+.hand {
+  margin-top: 0.8rem;
+  font-family: var(--l-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
+  color: var(--l-muted);
+}
+.kicker {
+  font-family: var(--l-cond);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--l-sun-deep);
+}
+.county {
+  font-family: var(--l-cond);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--l-muted);
+}
+
+/* ---------- Photo of the week: the past weeks under the plate ---------- */
+.past {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+.past > div {
+  margin-top: 1rem;
+}
+.pastLabel {
+  font-family: var(--l-cond);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--l-sun);
+}
+.pastFrame {
+  display: block;
+}
+
+/* ---------- Galleries ---------- */
+.galleries {
+  background: var(--l-bone);
+}
+/* The newest gallery: one large photo and two beside it, the title below. */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-rows: clamp(320px, 42vw, 560px) auto;
+  gap: clamp(0.5rem, 0.3rem + 0.6vw, 0.9rem);
+}
+.featureMain,
+.featureSide,
+.albumStack,
+.programMain,
+.programSide {
+  position: relative;
+  overflow: hidden;
+}
+.featureSide {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: inherit;
+}
+.featureBody {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 2rem;
+  row-gap: 0.5rem;
+  padding-top: 1.2rem;
+}
+.featureBody .kicker {
+  grid-column: 1 / -1;
+}
+.featureTitle {
+  font-family: var(--l-display);
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+.featureBody .county {
+  grid-column: 1;
+}
+.featureBody .arrow,
+.featureBody > :last-child {
+  grid-column: 2;
+  grid-row: 2;
+}
+.feature:hover .fill img,
+.album:hover .fill img,
+.programPhotos:hover .fill img {
+  transform: scale(1.04);
+}
+.feature:hover .featureTitle,
+.album:hover .albumTitle {
+  color: var(--l-sun-deep);
+}
+
+/* The other galleries: a large photo with two thumbnails and a count, like an album cover. */
+.albums {
+  list-style: none;
+  margin: clamp(3rem, 2rem + 3vw, 5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 1rem + 2vw, 3rem) clamp(1rem, 0.5rem + 1.5vw, 2rem);
+}
+.album {
+  display: grid;
+  gap: 0.6rem;
+}
+.albumStack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  gap: 6px;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.6rem;
+}
+.albumThumbs {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.more {
+  display: grid;
+  place-items: center;
+  background: var(--l-green);
+  color: var(--l-bone);
+  font-family: var(--l-cond);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+.albumTitle {
+  font-family: var(--l-display);
+  font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.2rem);
+  line-height: 1.05;
+  transition: color 0.3s;
+}
+
+/* ---------- Call to action band (both pages) ---------- */
+.cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: end;
+}
+.ctaSide {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+/* ---------- Programs ---------- */
+.programs {
+  background: var(--l-bone);
+}
+.programList {
+  display: grid;
+  gap: clamp(5rem, 3rem + 6vw, 9rem);
+}
+.program {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  align-items: center;
+}
+.programFlip .programPhotos {
+  order: 2;
+}
+.programPhotos {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 8px;
+  aspect-ratio: 5 / 4;
+  padding: clamp(0.8rem, 1.5vw, 1.25rem);
+}
+.programSide {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+.programBody {
+  display: grid;
+  justify-items: start;
+  gap: 1.3rem;
+}
+.programTop {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.programNum {
+  font-family: var(--l-display);
+  font-size: clamp(3.4rem, 2.4rem + 3vw, 5.5rem);
+  line-height: 0.85;
+  color: var(--l-sun-deep);
+}
+.programTitle {
+  font-family: var(--l-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 1.6rem + 4.2vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  max-width: 12ch;
+}
+.programTitle a:hover {
+  color: var(--l-sun-deep);
+}
+.programText {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  line-height: 1.55;
+  max-width: 40ch;
+  color: rgb(11 11 11 / 0.75);
+}
+.programActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1000px) {
+  .albums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .program,
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .programFlip .programPhotos {
+    order: 0;
+  }
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 62vw 30vw auto;
+  }
+  .featureSide {
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+  }
+  .featureBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .featureBody .arrow,
+  .featureBody > :last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 600px) {
+  .albums {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
