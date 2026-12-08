@@ -1,0 +1,327 @@
+/* About page: sections built in the home page's field-journal style.
+   Colours and fonts come from the --l-* variables set on .landing. */
+
+.label,
+.labelSun {
+  font-family: var(--l-cond);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.labelSun {
+  color: var(--l-sun-deep);
+}
+.hand {
+  margin-top: 0.8rem;
+  font-family: var(--l-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
+  color: var(--l-muted);
+}
+
+/* ---------- Mission and vision: two large quotes on green ---------- */
+.mv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+}
+.mvItem {
+  display: grid;
+  align-content: start;
+  gap: 1.4rem;
+  padding-top: 1.6rem;
+  border-top: 2px solid var(--l-sun);
+}
+.mvItem .label {
+  color: var(--l-sun);
+}
+.mvItem blockquote p {
+  font-family: var(--l-display);
+  font-style: italic;
+  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Why nature: a statement and a numbered list ---------- */
+.nature {
+  background: var(--l-paper);
+}
+.natureGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  align-items: start;
+}
+.natureHead {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  display: grid;
+  gap: 1.2rem;
+}
+.natureHead .h2,
+.natureHead h2 {
+  max-width: 14ch;
+}
+.natureList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--l-night);
+}
+.natureList li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--l-rule);
+}
+.natureNum {
+  grid-row: span 2;
+  font-family: var(--l-display);
+  font-size: clamp(2rem, 1.6rem + 1vw, 2.6rem);
+  line-height: 1;
+  color: var(--l-sun-deep);
+}
+.natureTitle {
+  font-family: var(--l-display);
+  font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem);
+  line-height: 1.05;
+}
+.natureText {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--l-muted);
+}
+
+/* ---------- The journey: a timeline on deep green ---------- */
+.journey {
+  background: var(--l-green-deep);
+  color: var(--l-bone);
+}
+.journey .hand {
+  color: rgb(255 255 255 / 0.7);
+}
+.journey .labelSun {
+  color: var(--l-sun);
+}
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  position: relative;
+}
+.stops::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed rgb(255 255 255 / 0.35);
+}
+.stops li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding-top: 2.4rem;
+}
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--l-bone);
+  background: var(--l-green-deep);
+}
+.stopNow .dot {
+  background: var(--l-sun);
+  border-color: var(--l-sun);
+  box-shadow: 0 0 0 6px rgb(234 88 12 / 0.25);
+}
+.stopPlace {
+  font-family: var(--l-display);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  line-height: 1;
+}
+.stopText {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.75);
+  max-width: 28ch;
+}
+.who {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+.who .label {
+  color: rgb(255 255 255 / 0.7);
+}
+.whoList {
+  font-family: var(--l-display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.8rem);
+  line-height: 1.15;
+}
+.whoText {
+  max-width: 60ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.75);
+}
+
+/* ---------- Founders: field-guide frames, alternating sides ---------- */
+.founders {
+  background: var(--l-bone);
+}
+.founderList {
+  display: grid;
+  gap: clamp(4rem, 2rem + 6vw, 8rem);
+}
+.founder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+.founderFlip .founderFrame {
+  order: 2;
+}
+.founderFrame {
+  position: relative;
+  padding: clamp(0.8rem, 1.5vw, 1.25rem);
+}
+.founderPhoto {
+  aspect-ratio: 4 / 5;
+  background: var(--l-paper);
+}
+.founderBody {
+  display: grid;
+  gap: 1.1rem;
+  align-content: center;
+}
+.founderName {
+  font-family: var(--l-display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 2rem + 5vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.founderBio {
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.6;
+  max-width: 50ch;
+}
+.founderPlace {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--l-sun);
+  background: var(--l-paper);
+  font-family: var(--l-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  max-width: 28rem;
+}
+.founderPlace .label {
+  font-style: normal;
+  color: var(--l-muted);
+}
+
+/* ---------- Ethics: four numbered promises ---------- */
+.ethics {
+  background: var(--l-paper);
+}
+.ethicList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 2px solid var(--l-night);
+}
+.ethicList li {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding: 1.8rem clamp(1rem, 2vw, 2rem) 0;
+  border-left: 1px solid var(--l-rule);
+}
+.ethicList li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.ethicNum {
+  font-family: var(--l-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--l-sun-deep);
+}
+.ethicTitle {
+  font-family: var(--l-display);
+  font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.2rem);
+  line-height: 1.05;
+}
+.ethicList p {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--l-muted);
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1000px) {
+  .ethicList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
+  .ethicList li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .stops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+  .stops::before {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .mv,
+  .natureGrid,
+  .founder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .natureHead {
+    position: relative;
+    top: 0;
+  }
+  .founderFlip .founderFrame {
+    order: 0;
+  }
+  .founderFrame {
+    max-width: 520px;
+  }
+}
+@media (max-width: 560px) {
+  .ethicList,
+  .stops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ethicList li {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
