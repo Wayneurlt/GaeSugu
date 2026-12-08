@@ -6,7 +6,11 @@
       "grassHillside",
       "clearLake",
       "lonePalm"
-    ]
+    ],
+    "ctaTitle": "Bring Gae to your school.",
+    "ctaText": "Teachers, parents and youth groups: tell us what your children are curious about, and we will let you know when a program fits.",
+    "ctaButton": "Get in touch",
+    "readMore": "Read more"
   },
   "programs": [
     {
