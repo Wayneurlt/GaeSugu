@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Photo from "@/components/photo";
 import Cover from "@/components/landing/Cover";
+import JourneyBand from "@/components/landing/JourneyBand";
 import s from "@/components/landing/landing.module.css";
 import a from "@/components/landing/about.module.css";
 import { getSite } from "@/lib/site";
@@ -16,7 +17,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /** About: the same field-journal look as the home page, told as the story of Gae. */
 export default async function AboutPage() {
-  const { ethics, missionVision, pages, home, whyNature, whyNatureIntro, journey, journeyIntro, founders, settings, links } = await getSite();
+  const { ethics, missionVision, pages, home, whyNature, whyNatureIntro, founders, settings, links } = await getSite();
   const about = pages.about;
   const [statement, ...rest] = about.paragraphs;
 
@@ -116,35 +117,7 @@ export default async function AboutPage() {
       </section>
 
       {/* ============ The journey ============ */}
-      <section id="journey" className={`${s.sec} ${a.journey}`}>
-        <div className="wrap">
-          <header className={s.secHead}>
-            <div>
-              <h2 className={s.h2} data-reveal>
-                {journeyIntro.title}
-              </h2>
-              <p className={a.hand} data-reveal>
-                {journeyIntro.hand}
-              </p>
-            </div>
-          </header>
-          <ol className={a.stops}>
-            {journey.map((j, i) => (
-              <li key={i} className={i === 0 ? a.stopNow : undefined} data-reveal>
-                <span className={a.dot} aria-hidden="true" />
-                <span className={a.labelSun}>{j.stage}</span>
-                <span className={a.stopPlace}>{j.place}</span>
-                <span className={a.stopText}>{j.text}</span>
-              </li>
-            ))}
-          </ol>
-          <div className={a.who} data-reveal>
-            <span className={a.label}>{journeyIntro.whoKicker}</span>
-            <p className={a.whoList}>{journeyIntro.whoList}</p>
-            <p className={a.whoText}>{journeyIntro.whoText}</p>
-          </div>
-        </div>
-      </section>
+      <JourneyBand />
 
       {/* ============ Founders ============ */}
       <section id="founders" className={`${s.sec} ${a.founders}`}>
