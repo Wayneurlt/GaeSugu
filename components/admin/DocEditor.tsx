@@ -26,7 +26,7 @@ type Props = {
 // ---------- Labels and hints ----------
 
 const LABELS: Record<string, string> = {
-  heroPhotos: "Photos beside the title",
+  heroPhotos: "Header photos",
   mosaicPhotos: "Cover photos (the moving mosaic)",
   beginButton: "First button",
   exploreButton: "Second button",
@@ -102,7 +102,7 @@ const LABELS: Record<string, string> = {
 
 const HINTS: Record<string, string> = {
   status: "Shown as a yellow badge on the card and the program’s page, e.g. “Coming soon”. Leave empty for no badge.",
-  heroPhotos: "Up to three photos shown beside the page title. Use photo names from the Photos list.",
+  heroPhotos: "Photos shown behind the page title, in order. The photo library fills any empty places.",
   mosaicPhotos: "Up to 12 photos drift slowly behind the cover title. The first one is loaded first.",
   overview: "Leave a blank line between paragraphs.",
   countriesCount: "The last of the big yellow numbers.",

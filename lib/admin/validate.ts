@@ -100,7 +100,7 @@ export function validateDoc(next: unknown, current: unknown): string[] {
 }
 
 /** Field names that hold a photo id (or a list of them). */
-export const isPhotoKey = (key: string) => key === "photo" || key === "photos" || key === "pastWeeks" || /Photo$/.test(key);
+export const isPhotoKey = (key: string) => key === "photo" || key === "photos" || key === "pastWeeks" || /Photos?$/.test(key);
 
 /** Finds every place a photo is used, as readable paths like "Homepage › culture › cards › 2 › photo". */
 export function findPhotoUses(docTitle: string, data: unknown, photoId: string) {
